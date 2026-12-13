@@ -35,7 +35,7 @@
 \newcommand{\succS}{\succ_{\mathrm{Schur}}}
 \newcommand{\nsuccS}{\not\succ_{\mathrm{Schur}}}
 
-\title{Complete Phase Diagrams for Poisson R\'enyi-Entropy Maximality and Schur Majorization over Ultra-Log-Concave and Binomial Laws}
+\title{Phase Diagrams for Poisson R\'enyi-Entropy Maximality and Schur Majorization over Ultra-Log-Concave and Binomial Laws}
 \author{Llu\'is Eriksson}
 \date{December 2026}
 
@@ -43,21 +43,22 @@
 \maketitle
 
 \begin{abstract}
-We determine the complete global phase diagrams across all parameters $(\lambda, \alpha) \in (0, \infty) \times (0, \infty]$ for the R\'enyi-entropy and Schur-majorization extensions of the classical Harremo\"es (2001), Johnson (2007), and Yu (2008) Poisson maximum-entropy theorems over ultra-log-concave ($\ULC(\lambda)$) and binomial ($B_n(\lambda) = \Bin(n, \lambda/n)$) laws.
-First, over $\ULC(\lambda)$ we prove a sharp trichotomy:
-(i) for every $\alpha \in (0, 1]$ and every $\lambda > 0$, $\Pois(\lambda)$ uniquely maximizes $H_\alpha$ with quantitative Bregman stability $H_\alpha(\Pois(\lambda)) - H_\alpha(p) \ge \frac{B_\alpha(p\|q)}{(1-\alpha)F_\alpha(\lambda)} \ge \frac{\alpha}{2 F_\alpha(\lambda)}\|p-q\|_2^2$ (and relative entropy plus Pinsker at $\alpha = 1$);
-(ii) for every $\alpha \in (1, \infty)$ and every $\lambda > 0$, $\Pois(\lambda)$ fails even to be a local maximizer of $H_\alpha$ over $\ULC(\lambda)$, proved via a two-line H\"older Poisson-skewness gap $\delta(\lambda, \alpha) \ge \lambda(1-1/\alpha)e^{-\alpha\lambda}/F_\alpha(\lambda) > 0$ and an explicit single-bend perturbation threshold $M_0(\lambda, \alpha) = \lfloor \lambda + \lambda/\delta(\lambda, \alpha) \rfloor$;
-(iii) at $\alpha = \infty$, $\Pois(\lambda)$ maximizes min-entropy $H_\infty$ over $\ULC(\lambda)$ if and only if $\lambda \in \Z_{\ge 1}$, uniting the integer theorem of Jakimiuk, Murawski, Nayar, and S\l{}obodianiuk (2024) with a universal non-integer perturbation construction generalizing Aravinda (2025).
-Second, we resolve the exact binomial-to-Poisson Schur majorization problem: $B_n(\lambda) \succS B_{n+1}(\lambda)$ for all integers $n \ge \lceil \lambda \rceil$ (equivalently $B_n(\lambda) \succS \Pois(\lambda)$ for all sufficiently large $n$) holds if and only if $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$.
-Third, we establish the binomial R\'enyi-entropy phase diagram: for every $\lambda \ge 1$ and every $\alpha \in (0, \infty]$, $n \mapsto H_\alpha(B_n(\lambda))$ is monotonically non-decreasing to $H_\alpha(\Pois(\lambda))$, revealing strict separation between Schur majorization and R\'enyi-entropy monotonicity throughout the entire strip $\lambda \in (1, \sqrt{2})$; conversely, for every $\lambda \in (0, 1)$ there exists a unique critical exponent $\alpha_*(\lambda) \in (1, \infty)$ (with exact endpoint asymptotics as $\lambda \to 0^+$ and $\lambda \to 1^-$ governed by the Lambert $W$ function) above which $H_\alpha(B_n(\lambda)) > H_\alpha(\Pois(\lambda))$ for all sufficiently large $n$, while $H_\infty(\Bern(\lambda)) > H_\infty(\Pois(\lambda))$ holds if and only if $\lambda \in (0, \Omega)$ where $\Omega = W(1) \approx 0.56714329$.
-Every rational polynomial certificate, interval margin, and discrete convex-order engine is independently certified in zero-float exact arithmetic, 60-digit precision, and pure-Init Lean 4.36.0.
+We determine the global $(\lambda, \alpha) \in (0, \infty) \times (0, \infty]$ phase structure for R\'enyi-entropy and Schur-majorization extensions of the Harremo\"es (2001), Johnson (2007), and Yu (2008, 2009) Poisson maximum-entropy theorems over ultra-log-concave ($\ULC(\lambda)$) and binomial ($B_n(\lambda) = \Bin(n, \lambda/n)$) laws.
+First, over $\ULC(\lambda)$ we establish a complete global trichotomy across all $(\lambda, \alpha) \in (0, \infty) \times (0, \infty]$:
+(i) for every $\alpha \in (0, 1]$ and every $\lambda > 0$, $\Pois(\lambda)$ uniquely maximizes $H_\alpha$ with quantitative Bregman stability $H_\alpha(\Pois(\lambda)) - H_\alpha(p) \ge \frac{B_\alpha(p\|q)}{(1-\alpha)F_\alpha(\lambda)} \ge \frac{\alpha}{2 F_\alpha(\lambda)}\|p-q\|_2^2$ (and relative entropy plus Pinsker at $\alpha = 1$), refining the convex-order framework of Johnson and Yu;
+(ii) for every $\alpha \in (1, \infty)$ and every $\lambda > 0$, $\Pois(\lambda)$ fails even to be an $\ell^1$-local maximizer of $H_\alpha$ over $\ULC(\lambda)$, proved via a H\"older Poisson-skewness gap $\delta(\lambda, \alpha) \ge \lambda(1-1/\alpha)e^{-\alpha\lambda}/F_\alpha(\lambda) > 0$ and an explicit single-bend perturbation threshold $M_0(\lambda, \alpha) = \lfloor \lambda + \lambda/\delta(\lambda, \alpha) \rfloor$;
+(iii) at $\alpha = \infty$, $\Pois(\lambda)$ maximizes min-entropy $H_\infty$ over $\ULC(\lambda)$ if and only if $\lambda \in \Z_{\ge 1}$, uniting the integer-mean result of Jakimiuk, Murawski, Nayar, and S\l{}obodianiuk (2024) with a universal non-integer perturbation construction generalizing Aravinda (2025).
+Second, we completely resolve the binomial-to-Poisson Schur majorization problem across all $\lambda > 0$: $B_n(\lambda) \succS B_{n+1}(\lambda)$ for all integers $n \ge \lceil \lambda \rceil$ (equivalently $B_n(\lambda) \succS \Pois(\lambda)$ for all sufficiently large $n$) holds if and only if $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$.
+Third, for binomial R\'enyi entropy we prove that $n \mapsto H_\alpha(B_n(\lambda))$ is strictly increasing to $H_\alpha(\Pois(\lambda))$ for all $\lambda > 0$ when $\alpha \in (0, 1]$ and for all $\lambda \ge 1$ when $\alpha \in (1, \infty]$, establishing strict separation between Schur majorization and R\'enyi-entropy monotonicity throughout $\lambda \in (1, \sqrt{2})$.
+Conversely, for every $\lambda \in (0, 1)$ there exists a unique critical exponent $\alpha_*(\lambda) \in (1, \infty)$ above which $H_\alpha(B_n(\lambda)) > H_\alpha(\Pois(\lambda))$ for all sufficiently large $n$, with exact endpoint asymptotics $\alpha_*(\lambda) = 1 + \ln 2 / (\ln(1/\lambda))^2 + O((\ln(1/\lambda))^{-3})$ as $\lambda \to 0^+$ and $\alpha_*(1-\delta) = 2 + W(\frac{\ln 2}{4\delta})/\ln 2 + O(\delta\ln(1/\delta))$ as $\delta = 1-\lambda \to 0^+$ (governed by the principal Lambert $W$ branch); at $\alpha = \infty$, $H_\infty(\Bern(\lambda)) > H_\infty(\Pois(\lambda))$ holds if and only if $\lambda \in (0, \Omega)$ where $\Omega = W(1) \approx 0.56714329$.
+All rational polynomial certificates and interval margins are checked in zero-float exact arithmetic (AST \texttt{(0,0,0)}) and 60-digit precision, and the finite algebraic cores and univariate/Abel certificates are formalized in pure-Init Lean 4.36.0.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-A cornerstone of discrete information theory is the Poisson maximum-entropy principle.
-Harremo\"es~\cite{Harremoes2001} proved that among all Poisson-binomial distributions (sums of independent Bernoulli random variables) with mean $\lambda > 0$, the Poisson distribution $\Pois(\lambda)$ uniquely maximizes Shannon entropy $H_1(p) = -\sum_{k \ge 0} p_k \ln p_k$, and moreover $H_1(\Bin(n, \lambda/n))$ increases monotonically to $H_1(\Pois(\lambda))$.
-Johnson~\cite{Johnson2007} extended the maximality of $\Pois(\lambda)$ to the wider class $\ULC(\lambda)$ of ultra-log-concave probability distributions on $\Z_{\ge 0}$ with mean $\lambda$, and Yu~\cite{Yu2008} gave a convex-order proof of Johnson's theorem together with monotonicity along compound thinning.
+A foundational result of discrete information theory is the Poisson maximum-entropy principle.
+Harremo\"es~\cite{Harremoes2001} proved that among all Poisson-binomial distributions (sums of independent Bernoulli random variables) with mean $\lambda > 0$, the Poisson distribution $\Pois(\lambda)$ uniquely maximizes Shannon entropy $H_1(p) = -\sum_{k \ge 0} p_k \ln p_k$, and that $H_1(\Bin(n, \lambda/n))$ increases monotonically to $H_1(\Pois(\lambda))$.
+Johnson~\cite{Johnson2007} extended the maximality of $\Pois(\lambda)$ to the wider class $\ULC(\lambda)$ of ultra-log-concave probability distributions on $\Z_{\ge 0}$ with mean $\lambda$; Yu~\cite{Yu2008,Yu2009} gave a convex-order proof of Johnson's theorem and established entropy monotonicity along compound thinning and the binomial law of small numbers.
 Recall that a probability mass function $p = (p_k)_{k \ge 0}$ on $\Z_{\ge 0}$ belongs to $\ULC(\lambda)$ if $\sum_{k \ge 0} k p_k = \lambda$, its support is a contiguous integer interval, and the sequence $k! \, p_k$ is log-concave, equivalently
 \begin{equation}\label{eq:ulc-def}
 k \, p_k^2 \ge (k+1) p_{k-1} p_{k+1} \qquad \text{for all } k \ge 1.
@@ -71,16 +72,16 @@ H_1(p) &:= -\sum_{k=0}^\infty p_k \ln p_k, \qquad
 H_\infty(p) := -\ln\!\left(\max_{k \ge 0} p_k\right).
 \end{align*}
 We write $F_\alpha(\lambda) := \sum_{k=0}^\infty q_k(\lambda)^\alpha$ and denote by $Q^{(\alpha)}(\lambda)$ the $\alpha$-escort Poisson distribution $Q_k^{(\alpha)}(\lambda) := q_k(\lambda)^\alpha / F_\alpha(\lambda)$.
-A distribution $p$ Schur-majorizes $r$ (written $p \succS r$) if for every integer $m \ge 1$, the sum of the $m$ largest probabilities of $p$ is at least the sum of the $m$ largest probabilities of $r$:
+A distribution $p$ Schur-majorizes $r$ (written $p \succS r$) if, viewing finite-support distributions as zero-padded sequences in $\ell^1(\Z_{\ge 0})$, for every integer $m \ge 1$ the sum of the $m$ largest probabilities of $p$ is at least the sum of the $m$ largest probabilities of $r$:
 \[
 \sum_{j=1}^m p_{[j]} \ge \sum_{j=1}^m r_{[j]} \qquad (\forall m \ge 1),
 \]
 where $p_{[1]} \ge p_{[2]} \ge \cdots$ is the non-increasing rearrangement of $p$.
-By Schur's theorem~\cite{MarshallOlkinArnold}, $p \succS r$ implies $\sum \Phi(p_k) \le \sum \Phi(r_k)$ for every concave function $\Phi$, and in particular $H_\alpha(p) \le H_\alpha(r)$ simultaneously for every $\alpha \in (0, \infty]$.
+By Schur's theorem for countable probability vectors~\cite{MarshallOlkinArnold}, $p \succS r$ implies $\sum_{k \ge 0} \Phi(p_k) \le \sum_{k \ge 0} \Phi(r_k)$ for every concave function $\Phi : [0, 1] \to \R$ with $\Phi(0) = 0$ whenever both series converge absolutely; in particular $H_\alpha(p) \le H_\alpha(r)$ holds simultaneously for every $\alpha \in (0, \infty]$.
 
-Despite sustained interest in R\'enyi-entropy and min-entropy analogues of the Harremo\"es, Johnson, and Yu theorems (see Madiman, Melbourne, and Roberto~\cite{MMR2023}, Jakimiuk, Murawski, Nayar, and S\l{}obodianiuk~\cite{JMNS2024}, and Aravinda~\cite{Aravinda2025}), the global $(\lambda, \alpha)$ phase diagrams over $\ULC(\lambda)$ and $B_n(\lambda)$, as well as the exact Schur majorization regime for $B_n(\lambda)$, have remained open.
-In particular, Jakimiuk et al.~\cite{JMNS2024} proved that $\Pois(\lambda)$ maximizes min-entropy $H_\infty$ over $\ULC(\lambda)$ whenever $\lambda \in \Z_{\ge 1}$, whereas Aravinda~\cite{Aravinda2025} exhibited specific counterexamples for selected non-integer means and R\'enyi orders.
-In this paper we completely resolve the global $(\lambda, \alpha)$ phase diagrams for $\ULC(\lambda)$, for Schur majorization of $B_n(\lambda)$, and for R\'enyi-entropy monotonicity of $B_n(\lambda)$.
+Recent work has examined R\'enyi-entropy and min-entropy analogues of the Harremo\"es, Johnson, and Yu theorems (see Madiman, Melbourne, and Roberto~\cite{MMR2023}, Jakimiuk, Murawski, Nayar, and S\l{}obodianiuk~\cite{JMNS2024}, and Aravinda~\cite{Aravinda2025}).
+In particular, Jakimiuk et al.~\cite{JMNS2024} proved that $\Pois(\lambda)$ maximizes the mode probability (equivalently $H_\infty$) over $\ULC(\lambda)$ whenever $\lambda \in \Z_{\ge 1}$, whereas Aravinda~\cite{Aravinda2025} studied R\'enyi entropy over $\ULC(\lambda)$ and exhibited counterexamples for selected non-integer means and R\'enyi orders.
+In this paper we determine the global phase structure across $(\lambda, \alpha) \in (0, \infty) \times (0, \infty]$ for $\ULC(\lambda)$, for Schur majorization of $B_n(\lambda)$, and for binomial R\'enyi-entropy monotonicity.
 
 \begin{theorem}[Complete $\ULC(\lambda)$ R\'enyi-Entropy Phase Diagram]\label{thm:ulc}
 Let $\lambda > 0$ and write $q = \Pois(\lambda)$.
@@ -93,7 +94,7 @@ H_\alpha(q) - H_\alpha(p) \ge \frac{B_\alpha(p \| q)}{(1-\alpha) F_\alpha(\lambd
 where $B_\alpha(p \| q) := \sum_{k=0}^\infty \bigl(q_k^\alpha - p_k^\alpha + \alpha q_k^{\alpha - 1}(p_k - q_k)\bigr) \ge 0$ is the $\alpha$-Bregman divergence.
 At $\alpha = 1$, $H_1(q) - H_1(p) \ge \DKL(p \| q) \ge \frac{1}{2}\|p - q\|_1^2$.
 In all cases $\alpha \in (0, 1]$, equality $H_\alpha(p) = H_\alpha(q)$ holds if and only if $p = q$.
-More generally, $\Pois(\lambda)$ maximizes every concave $\Phi$-entropy $\sum_{k \ge 0} \Phi(p_k)$ over $\ULC(\lambda)$ for which $k \mapsto -\Phi'(q_k(\lambda))$ is discrete-convex and $q$-summable on $\Z_{\ge 0}$ (in particular Tsallis entropy $T_\alpha(p) = \frac{1}{\alpha-1}(1 - \sum p_k^\alpha)$ for $\alpha \in (0, 1]$).
+More generally, $\Pois(\lambda)$ maximizes every concave $\Phi$-entropy $\sum_{k \ge 0} \Phi(p_k)$ over $\ULC(\lambda)$ for which $\Phi$ is differentiable on $(0, 1)$ and $k \mapsto \Phi'(q_k(\lambda))$ is discrete-convex and $q$-summable on $\Z_{\ge 0}$ (in particular Tsallis entropy $T_\alpha(p) = \sum_{k \ge 0} \frac{p_k^\alpha - p_k}{1 - \alpha}$ for $\alpha \in (0, 1)$ and Shannon entropy at $\alpha = 1$).
 
 \item[\textup{(b)}] \emph{Regime $\alpha \in (1, \infty)$ (universal local and global failure).}
 For every $\lambda > 0$ and every $\alpha \in (1, \infty)$, the Poisson skewness gap
@@ -102,22 +103,22 @@ For every $\lambda > 0$ and every $\alpha \in (1, \infty)$, the Poisson skewness
 \ge \lambda\!\left(1 - \frac{1}{\alpha}\right)\frac{e^{-\alpha\lambda}}{F_\alpha(\lambda)} > 0
 \end{equation}
 is strictly positive.
-Consequently, for every integer $M \ge M_0(\lambda, \alpha) := \lfloor \lambda + \lambda / \delta(\lambda, \alpha) \rfloor$, the one-parameter ultra-log-concave perturbation family
+Consequently, for every integer $M \ge M_0(\lambda, \alpha) := \lfloor \lambda + \lambda / \delta(\lambda, \alpha) \rfloor$, there exists $\varepsilon_0 = \varepsilon_0(\lambda, M) > 0$ such that the one-parameter ultra-log-concave perturbation family
 \begin{equation}\label{eq:single-bend}
-p_k^{(M,\varepsilon)} := \frac{1}{Z(\varepsilon)} \frac{r(\varepsilon)^k}{k!} e^{-\varepsilon (k - M)_+} \in \ULC(\lambda) \qquad (\varepsilon \ge 0),
+p_k^{(M,\varepsilon)} := \frac{1}{Z(\varepsilon)} \frac{r(\varepsilon)^k}{k!} e^{-\varepsilon (k - M)_+} \in \ULC(\lambda) \qquad (\varepsilon \in [0, \varepsilon_0)),
 \end{equation}
-with $r(\varepsilon)$ uniquely chosen near $\varepsilon = 0$ so that $\E[p^{(M,\varepsilon)}] = \lambda$, satisfies $\left.\frac{d}{d\varepsilon} H_\alpha(p^{(M,\varepsilon)})\right|_{\varepsilon = 0} > 0$.
-In particular, $\Pois(\lambda)$ is not even a local maximizer of $H_\alpha$ over $\ULC(\lambda)$ for any $(\lambda, \alpha) \in (0, \infty) \times (1, \infty)$.
+with $r(\varepsilon)$ uniquely chosen near $\lambda$ so that $\E[p^{(M,\varepsilon)}] = \lambda$, satisfies $\left.\frac{d}{d\varepsilon} H_\alpha(p^{(M,\varepsilon)})\right|_{\varepsilon = 0} > 0$ and $\|p^{(M,\varepsilon)} - q\|_1 \to 0$ as $\varepsilon \to 0^+$.
+In particular, $\Pois(\lambda)$ is not an $\ell^1$-local maximizer of $H_\alpha$ over $\ULC(\lambda)$ for any $(\lambda, \alpha) \in (0, \infty) \times (1, \infty)$.
 
 \item[\textup{(c)}] \emph{Regime $\alpha = \infty$ (complete min-entropy characterization).}
 The Poisson law $\Pois(\lambda)$ maximizes $H_\infty$ over $\ULC(\lambda)$ if and only if $\lambda \in \Z_{\ge 1}$.
-Specifically, for $\lambda \in \Z_{\ge 1}$ maximality holds by~\cite[Theorem~1.1]{JMNS2024}, whereas for every non-integer $\lambda > 0$ with fractional part $\{\lambda\} = \lambda - \lfloor \lambda \rfloor \in (0, 1)$ and every integer $M \ge \lfloor \lambda + \lambda/\{\lambda\} \rfloor$, the family~\eqref{eq:single-bend} satisfies $H_\infty(p^{(M,\varepsilon)}) > H_\infty(\Pois(\lambda))$ for all sufficiently small $\varepsilon > 0$.
+Specifically, for $\lambda \in \Z_{\ge 1}$ maximality holds by~\cite{JMNS2024}, whereas for every non-integer $\lambda > 0$ with fractional part $\{\lambda\} = \lambda - \lfloor \lambda \rfloor \in (0, 1)$ and every integer $M \ge \lfloor \lambda + \lambda/\{\lambda\} \rfloor$, the family~\eqref{eq:single-bend} satisfies $H_\infty(p^{(M,\varepsilon)}) > H_\infty(\Pois(\lambda))$ for all sufficiently small $\varepsilon > 0$.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:ulc} shows that over $\ULC(\lambda)$, Poisson maximality collapses abruptly at $\alpha = 1$ for every $\lambda > 0$, except for the isolated points $\lambda \in \Z_{\ge 1}$ at $\alpha = \infty$.
-The picture changes dramatically when we restrict to the classical binomial sequence $B_n(\lambda) = \Bin(n, \lambda/n)$ ($n \ge \lceil \lambda \rceil$).
-We first settle the exact threshold for Schur majorization.
+Theorem~\ref{thm:ulc}(a) refines the Johnson~\cite{Johnson2007} and Yu~\cite{Yu2008} convex-order argument to yield quantitative Bregman and $\ell^2$ stability for all $\alpha \in (0, 1]$ (see also Aravinda~\cite{Aravinda2025} for related remarks on $\ULC$ R\'enyi entropy), while Parts~(b) and~(c) complete the classification across the entire half-plane $(\lambda, \alpha) \in (0, \infty) \times (0, \infty]$: maximality fails everywhere on $(0, \infty) \times (1, \infty)$ and holds at $\alpha = \infty$ precisely at integer means.
+
+We next restrict to the binomial sequence $B_n(\lambda) = \Bin(n, \lambda/n)$ ($n \ge \lceil \lambda \rceil$) and resolve the exact Schur majorization threshold across all $\lambda > 0$.
 
 \begin{theorem}[Exact Binomial-to-Poisson Schur Majorization Threshold]\label{thm:schur}
 Fix $\lambda > 0$ and let $B_n(\lambda) = \Bin(n, \lambda/n)$ for integer $n \ge \lceil \lambda \rceil$.
@@ -127,20 +128,21 @@ The following three statements are equivalent:
 \item[\textup{(2)}] $B_n(\lambda) \succS \Pois(\lambda)$ for every sufficiently large integer $n$ (equivalently, for all $n \ge \lceil \lambda \rceil$);
 \item[\textup{(3)}] $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$.
 \end{enumerate}
+Moreover, when $\lambda \in (0, 1) \cup (1, \sqrt{2})$, one has $B_n(\lambda) \nsuccS B_{n+1}(\lambda)$ and $B_n(\lambda) \nsuccS \Pois(\lambda)$ for all sufficiently large $n$ (with the top-2 reordering $\{0, 1\}$ for $\lambda \in (1, \sqrt{2})$ occurring for all $n > \frac{4\lambda - \lambda^2}{2 - \lambda^2}$).
 \end{theorem}
 
-Because Schur majorization implies monotonicity of every R\'enyi entropy $H_\alpha$, Theorem~\ref{thm:schur} immediately yields monotonicity of $n \mapsto H_\alpha(B_n(\lambda))$ for all $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$ and all $\alpha \in (0, \infty]$.
-Remarkably, Schur majorization is \emph{not} necessary for R\'enyi-entropy monotonicity: across the entire gap $\lambda \in (1, \sqrt{2})$, Schur majorization fails for all sufficiently large $n$ (with violation onset scaling as $O((\sqrt{2} - \lambda)^{-1})$), yet every R\'enyi entropy $H_\alpha(B_n(\lambda))$ remains strictly increasing in $n$.
-Conversely, for every $\lambda \in (0, 1)$ there is a unique sharp phase boundary $\alpha_*(\lambda) \in (1, \infty)$ above which binomial laws asymptotically exceed Poisson R\'enyi entropy.
+By Schur's theorem, Theorem~\ref{thm:schur} implies monotonicity of $n \mapsto H_\alpha(B_n(\lambda))$ for all $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$ and all $\alpha \in (0, \infty]$.
+However, Schur majorization is not necessary for R\'enyi-entropy monotonicity: throughout the strip $\lambda \in (1, \sqrt{2})$, Schur majorization fails for all sufficiently large $n$, yet every R\'enyi entropy $H_\alpha(B_n(\lambda))$ increases strictly with $n$.
+Conversely, for every $\lambda \in (0, 1)$ there is a unique sharp asymptotic phase boundary $\alpha_*(\lambda) \in (1, \infty)$ above which binomial laws eventually exceed Poisson R\'enyi entropy.
 
 \begin{theorem}[Binomial R\'enyi-Entropy Phase Diagram and Strict Separation]\label{thm:bin-renyi}
 Fix $\lambda > 0$ and let $B_n(\lambda) = \Bin(n, \lambda/n)$ for integer $n \ge \lceil \lambda \rceil$.
 \begin{enumerate}
-\item[\textup{(a)}] \emph{Regime $\lambda \ge 1$ (universal monotonicity and strict separation on $(1, \sqrt{2})$).}
-For every $\lambda \ge 1$ and every $\alpha \in (0, \infty]$, the sequence $n \mapsto H_\alpha(B_n(\lambda))$ is monotonically non-decreasing for $n \ge \lceil \lambda \rceil$ and converges to $H_\alpha(\Pois(\lambda))$.
+\item[\textup{(a)}] \emph{Universal monotonicity for $\alpha \in (0, 1]$ (all $\lambda > 0$) and for $\lambda \ge 1$ (all $\alpha \in (0, \infty]$).}
+For every $(\lambda, \alpha) \in \bigl((0, \infty) \times (0, 1]\bigr) \cup \bigl([1, \infty) \times (1, \infty]\bigr)$, the sequence $n \mapsto H_\alpha(B_n(\lambda))$ is strictly increasing for $n \ge \lceil \lambda \rceil$ and converges to $H_\alpha(\Pois(\lambda))$.
 In particular, for every $\lambda \in (1, \sqrt{2})$, $B_n(\lambda) \nsuccS B_{n+1}(\lambda)$ for all sufficiently large $n$, yet $H_\alpha(B_n(\lambda)) < H_\alpha(B_{n+1}(\lambda)) < H_\alpha(\Pois(\lambda))$ for every integer $n \ge 2$ and every $\alpha \in (0, \infty]$.
 
-\item[\textup{(b)}] \emph{Regime $\lambda \in (0, 1)$ (exact critical curve $\alpha_*(\lambda)$).}
+\item[\textup{(b)}] \emph{Regime $\lambda \in (0, 1)$, $\alpha \in (1, \infty]$ (unique critical curve $\alpha_*(\lambda)$).}
 Define the Poisson second-order curvature functional
 \begin{equation}\label{eq:psi-def}
 \Psi(\lambda, \alpha) := \E_{Q^{(\alpha)}(\lambda)}\!\bigl[X(X-1) - 2\lambda X + \lambda^2\bigr].
@@ -150,20 +152,21 @@ For every $\lambda \in (0, 1)$ and $\alpha \in (1, \infty)$,
 \lim_{n \to \infty} n \bigl(H_\alpha(B_n(\lambda)) - H_\alpha(\Pois(\lambda))\bigr) = \frac{\alpha}{2(\alpha - 1)} \Psi(\lambda, \alpha).
 \end{equation}
 There exists a unique critical exponent $\alpha_*(\lambda) \in (1, \infty)$ such that $\Psi(\lambda, \alpha) < 0$ for $\alpha \in (1, \alpha_*(\lambda))$, $\Psi(\lambda, \alpha_*(\lambda)) = 0$, and $\Psi(\lambda, \alpha) > 0$ for $\alpha \in (\alpha_*(\lambda), \infty)$.
-Hence for every $\alpha > \alpha_*(\lambda)$, $H_\alpha(B_n(\lambda)) > H_\alpha(\Pois(\lambda))$ for all sufficiently large $n$, and $n \mapsto H_\alpha(B_n(\lambda))$ is non-monotone.
+Hence for every $\alpha > \alpha_*(\lambda)$, $H_\alpha(B_n(\lambda)) > H_\alpha(\Pois(\lambda))$ for all sufficiently large $n$, so $n \mapsto H_\alpha(B_n(\lambda))$ is not non-decreasing.
 Moreover, $\alpha_*(\lambda)$ obeys the exact endpoint asymptotics
 \begin{align}
 \alpha_*(\lambda) &= 1 + \frac{\ln 2}{(\ln(1/\lambda))^2} + O\!\left(\frac{1}{(\ln(1/\lambda))^3}\right) \qquad (\lambda \to 0^+), \label{eq:astar-zero} \\
-(\alpha_*(1-\delta) - 2)\, 2^{\alpha_*(1-\delta)}\, \delta &= 1 + O\!\bigl(\delta \ln^2(1/\delta)\bigr) \qquad (\delta = 1 - \lambda \to 0^+), \label{eq:astar-one}
+(\alpha_*(1-\delta) - 2)\, 2^{\alpha_*(1-\delta)}\, \delta &= 1 + O\!\bigl(\delta \ln(1/\delta)\bigr) \qquad (\delta = 1 - \lambda \to 0^+), \label{eq:astar-one}
 \end{align}
-so $\alpha_*(1-\delta) = 2 + W\!\bigl(\frac{\ln 2}{4\delta}\bigr)/\ln 2 + O(\delta\ln(1/\delta)) = \frac{\ln(1/\delta) - \ln\ln(1/\delta) + \ln\ln 2}{\ln 2} + O\!\bigl(\frac{\ln\ln(1/\delta)}{\ln(1/\delta)}\bigr)$, where $W$ is the principal Lambert $W$ branch.
+whence $\alpha_*(1-\delta) = 2 + W\!\bigl(\frac{\ln 2}{4\delta}\bigr)/\ln 2 + O(\delta\ln(1/\delta)) = \frac{\ln(1/\delta) - \ln\ln(1/\delta) + \ln\ln 2}{\ln 2} + O\!\bigl(\frac{\ln\ln(1/\delta)}{\ln(1/\delta)}\bigr)$, where $W$ is the principal Lambert $W$ branch.
 At $\alpha = \infty$, $H_\infty(B_n(\lambda)) > H_\infty(\Pois(\lambda))$ for all sufficiently large $n$ and all $\lambda \in (0, 1)$, while $H_\infty(\Bern(\lambda)) > H_\infty(\Pois(\lambda))$ holds if and only if $\lambda \in (0, \Omega)$, where $\Omega = W(1) \approx 0.5671432904$ is the Lambert-Omega constant ($\Omega e^\Omega = 1$).
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}[Honest scope of the subcritical binomial strip]\label{rem:open-strip}
-In the subcritical strip $(\lambda, \alpha) \in (0, 1) \times (1, \alpha_*(\lambda)]$, Theorem~\ref{thm:bin-renyi}(b) proves asymptotic Poisson dominance $\lim_{n \to \infty} n(H_\alpha(B_n(\lambda)) - H_\alpha(\Pois(\lambda))) \le 0$ (strictly negative for $\alpha < \alpha_*(\lambda)$), and 60-digit numerical experiments confirm $H_\alpha(B_n(\lambda)) \le H_\alpha(B_{n+1}(\lambda)) \le H_\alpha(\Pois(\lambda))$ across all tested finite $n \ge 1$.
-Establishing uniform finite-$n$ monotonicity on this narrow subcritical strip remains an open question.
+\begin{remark}[Scope and open questions on the subcritical binomial region]\label{rem:open-strip}
+While Theorems~\ref{thm:ulc} and~\ref{thm:schur} are complete global classifications across all parameters, two localized questions remain open for $B_n(\lambda)$ when $\lambda \in (0, 1)$:
+(i) on the open subcritical strip $(\lambda, \alpha) \in (0, 1) \times (1, \alpha_*(\lambda))$, equation~\eqref{eq:bin-asymp} proves asymptotic Poisson dominance $H_\alpha(B_n(\lambda)) < H_\alpha(\Pois(\lambda))$ for all sufficiently large $n$, whereas uniform finite-$n$ monotonicity $H_\alpha(B_n(\lambda)) \le H_\alpha(B_{n+1}(\lambda))$ for all $n \ge 1$ remains open;
+(ii) on the critical curve $\alpha = \alpha_*(\lambda)$ itself, the $O(n^{-1})$ term in~\eqref{eq:bin-asymp} vanishes identically, and determining the asymptotic sign of $H_{\alpha_*(\lambda)}(B_n(\lambda)) - H_{\alpha_*(\lambda)}(\Pois(\lambda))$ requires the $O(n^{-2})$ expansion, which we leave open.
 \end{remark}
 
 \begin{figure}[t]
@@ -230,13 +233,13 @@ Establishing uniform finite-$n$ monotonicity on this narrow subcritical strip re
     \node[font=\bfseries\small] at (2.8,-0.78) {(B) Binomial laws $B_n(\lambda)$ and Schur majorization};
   \end{scope}
 \end{tikzpicture}
-\caption{Complete $(\lambda, \alpha)$ phase diagrams for Poisson R\'enyi-entropy maximality and Schur majorization. Left: over $\ULC(\lambda)$ (Theorem~\ref{thm:ulc}), maximality holds for $\alpha \le 1$ and at $\alpha = \infty$ for $\lambda \in \Z_{\ge 1}$, and fails everywhere on $(0,\infty) \times (1,\infty)$. Right: for $B_n(\lambda)$ (Theorems~\ref{thm:schur} and~\ref{thm:bin-renyi}), Schur majorization holds precisely on $\{1\} \cup [\sqrt{2},\infty)$, strictly separated from R\'enyi-entropy monotonicity on $(1, \sqrt{2})$, while $\alpha_*(\lambda)$ marks the exact asymptotic phase transition on $(0, 1)$.}
+\caption{Phase diagrams for Poisson R\'enyi-entropy maximality and Schur majorization in the $(\lambda, \alpha)$ plane. Left: complete diagram over $\ULC(\lambda)$ (Theorem~\ref{thm:ulc}). Right: binomial laws $B_n(\lambda)$ and Schur majorization (Theorems~\ref{thm:schur} and~\ref{thm:bin-renyi}), highlighting the strict-separation band $\lambda \in (1, \sqrt{2})$ and the asymptotic phase boundary $\alpha_*(\lambda)$ on $(0, 1)$.}
 \label{fig:phase-diagrams}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Summary of the exact $(\lambda, \alpha)$ regimes established in Theorems~\ref{thm:ulc}, \ref{thm:schur}, and~\ref{thm:bin-renyi}.}
+\caption{Summary of the $(\lambda, \alpha)$ regimes established in Theorems~\ref{thm:ulc}, \ref{thm:schur}, and~\ref{thm:bin-renyi}.}
 \label{tab:summary}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -245,11 +248,11 @@ Establishing uniform finite-$n$ monotonicity on this narrow subcritical strip re
 Problem / Class & Parameter Regime & Exact Behavior & Reference \\
 \midrule
 $\ULC(\lambda)$, $H_\alpha$ & $\lambda > 0,\ \alpha \in (0, 1]$ & $\Pois(\lambda)$ unique max; Bregman stability & Thm.~\ref{thm:ulc}(a) \\
-$\ULC(\lambda)$, $H_\alpha$ & $\lambda > 0,\ \alpha \in (1, \infty)$ & Fails locally and globally ($\delta(\lambda,\alpha) > 0$) & Thm.~\ref{thm:ulc}(b) \\
+$\ULC(\lambda)$, $H_\alpha$ & $\lambda > 0,\ \alpha \in (1, \infty)$ & Fails $\ell^1$-locally and globally ($\delta > 0$) & Thm.~\ref{thm:ulc}(b) \\
 $\ULC(\lambda)$, $H_\infty$ & $\lambda \in \Z_{\ge 1}$ vs.\ $\lambda \notin \Z_{\ge 1}$ & Holds iff $\lambda \in \Z_{\ge 1}$ & Thm.~\ref{thm:ulc}(c), \cite{JMNS2024} \\
 $B_n(\lambda) \succS B_{n+1}(\lambda)$ & $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$ & Holds for all $n \ge \lceil\lambda\rceil$ (and $\succS \Pois$) & Thm.~\ref{thm:schur} \\
 $B_n(\lambda) \succS B_{n+1}(\lambda)$ & $\lambda \in (0, 1) \cup (1, \sqrt{2})$ & Fails for all sufficiently large $n$ & Thm.~\ref{thm:schur} \\
-$B_n(\lambda)$, $H_\alpha$ & $\lambda \ge 1,\ \alpha \in (0, \infty]$ & Monotone $H_\alpha(B_n) \uparrow H_\alpha(\Pois)$ & Thm.~\ref{thm:bin-renyi}(a) \\
+$B_n(\lambda)$, $H_\alpha$ & $\alpha \in (0,1]$ or $\lambda \ge 1$ & Strictly increasing $H_\alpha(B_n) \uparrow H_\alpha(\Pois)$ & Thm.~\ref{thm:bin-renyi}(a) \\
 $B_n(\lambda)$, $H_\alpha$ & $\lambda \in (0,1),\ \alpha > \alpha_*(\lambda)$ & $H_\alpha(B_n) > H_\alpha(\Pois)$ for large $n$ & Thm.~\ref{thm:bin-renyi}(b) \\
 $\Bern(\lambda)$, $H_\infty$ & $\lambda \in (0, \Omega)$ vs.\ $[\Omega, 1)$ & $H_\infty(\Bern) > H_\infty(\Pois)$ iff $\lambda < \Omega = W(1)$ & Thm.~\ref{thm:bin-renyi}(b) \\
 \bottomrule
@@ -282,7 +285,7 @@ Hence $\{k : r_k \ge 1\} = \{k_1, \dots, k_2\}$ with $1 \le k_1 \le k_2 < \infty
 
 (ii) Since $0 \le p_k \le q_k$ for all $k > k_2$, we have $|\phi(k)(p_k - q_k)| \le |\phi(k)| q_k$ for $k > k_2$, so $\sum_{k \ge 0} \phi(k)(p_k - q_k)$ converges absolutely.
 Define an affine function $L(k) = a k + b$ as follows: if $k_1 < k_2$, let $L$ be the secant line interpolating $(k_1, \phi(k_1))$ and $(k_2, \phi(k_2))$; if $k_1 = k_2$, let $L(k) := \phi(k_1) + (\phi(k_1+1) - \phi(k_1))(k - k_1)$.
-By discrete convexity of $\phi$ (formalized constructively in Lean 4.36.0 as \texttt{PoissonRenyi.discrete\_karlin\_yu\_nonpos}), we have $\phi(k) \ge L(k)$ for $k < k_1$ and $k > k_2$, and $\phi(k) \le L(k)$ for $k_1 \le k \le k_2$.
+By discrete convexity of $\phi$ (whose finite-support integer algebraic core is formalized in Lean 4.36.0 as \texttt{PoissonRenyi.discrete\_karlin\_yu\_nonpos}), we have $\phi(k) \ge L(k)$ for $k < k_1$ and $k > k_2$, and $\phi(k) \le L(k)$ for $k_1 \le k \le k_2$.
 Combining with the sign pattern in~(i) gives $(\phi(k) - L(k))(p_k - q_k) \le 0$ for every $k \ge 0$.
 Summing over $k \ge 0$ and using $\sum_{k \ge 0} L(k)(p_k - q_k) = a(\lambda - \lambda) + b(1 - 1) = 0$ yields $\sum_{k \ge 0} \phi(k)(p_k - q_k) \le 0$.
 \end{proof}
@@ -316,7 +319,8 @@ Equality forces $\|p - q\|_2 = 0$, hence $p = q$.
 
 At $\alpha = 1$, $\phi(k) := -\ln q_k = \lambda - k\ln\lambda + \ln(k!)$ satisfies $\phi(k+1) - 2\phi(k) + \phi(k-1) = \ln\bigl(\frac{k+1}{k}\bigr) > 0$, with $\sum |\phi(k)| q_k < \infty$.
 Since $H_1(q) - H_1(p) = \DKL(p \| q) + \sum_{k \ge 0} \phi(k)(q_k - p_k)$, Lemma~\ref{lem:karlin-yu}(ii) and Pinsker's inequality yield $H_1(q) - H_1(p) \ge \DKL(p \| q) \ge \frac{1}{2}\|p - q\|_1^2$.
-More generally, for any concave $\Phi$ on $[0, 1]$ with $k \mapsto -\Phi'(q_k)$ discrete-convex and $q$-summable, concavity gives $\Phi(q_k) - \Phi(p_k) \ge -\Phi'(q_k)(p_k - q_k)$ and summing via Lemma~\ref{lem:karlin-yu}(ii) yields $\sum \Phi(p_k) \le \sum \Phi(q_k)$ (applying immediately to Tsallis entropy $T_\alpha$ for $\alpha \in (0, 1]$).
+More generally, for any concave function $\Phi$ on $[0, 1]$ differentiable on $(0, 1)$ such that $\phi(k) := \Phi'(q_k)$ is discrete-convex and $q$-summable on $\Z_{\ge 0}$, concavity gives $\Phi(q_k) - \Phi(p_k) \ge \Phi'(q_k)(q_k - p_k) = -\phi(k)(p_k - q_k)$, and summing via Lemma~\ref{lem:karlin-yu}(ii) yields $\sum_{k \ge 0} (\Phi(q_k) - \Phi(p_k)) \ge -\sum_{k \ge 0} \phi(k)(p_k - q_k) \ge 0$.
+In particular, for Tsallis entropy $T_\alpha(p) = \sum_{k \ge 0} \Phi_\alpha(p_k)$ with $\Phi_\alpha(t) = \frac{t^\alpha - t}{1 - \alpha}$ ($\alpha \in (0, 1)$), $\Phi_\alpha$ is concave and $\Phi_\alpha'(q_k) = \frac{\alpha q_k^{\alpha - 1} - 1}{1 - \alpha}$ is strictly discrete-convex and $q$-summable; for Shannon entropy $\Phi_1(t) = -t\ln t$, $\Phi_1'(q_k) = -1 - \ln q_k$ is strictly discrete-convex and $q$-summable.
 \end{proof}
 
 We now prove the Poisson-skewness lemma behind Part~(b).
@@ -330,7 +334,7 @@ For every $\lambda > 0$ and $\alpha > 1$,
 &\ge \lambda\!\left(1 - \frac{1}{\alpha}\right)\frac{e^{-\alpha\lambda}}{F_\alpha(\lambda)} > 0.
 \end{align*}
 Conversely, for every $\lambda > 0$ and $\alpha \in (0, 1)$, $\E_{Q^{(\alpha)}(\lambda)}[X] > \lambda$.
-In particular, $\frac{d}{d\lambda} H_\alpha(\Pois(\lambda)) = \frac{\alpha}{\lambda(\alpha-1)}\bigl(\lambda - \E_{Q^{(\alpha)}(\lambda)}[X]\bigr) > 0$ for all $\alpha \in (0, \infty)$ and $\lambda > 0$.
+In particular, $\frac{d}{d\lambda} H_\alpha(\Pois(\lambda)) > 0$ for every $\alpha \in (0, \infty)$ and every $\lambda > 0$.
 \end{lemma}
 
 \begin{proof}
@@ -349,23 +353,32 @@ For $\alpha > 1$, H\"older's inequality with conjugate exponents $\alpha$ and $\
 Dividing by $F_\alpha(\lambda)$ and substituting $q_0^\alpha = e^{-\alpha\lambda}$ gives the first inequality.
 By Bernoulli's inequality $(1 - x)^r \le 1 - r x$ for $x \in (0, 1)$ and $r = 1 - 1/\alpha \in (0, 1)$, we obtain the explicit lower bound on $\delta(\lambda, \alpha)$.
 For $\alpha \in (0, 1)$, H\"older's inequality reverses (writing $q_k^\alpha = (q_k q_{k+1}^{\alpha - 1})^\alpha (q_{k+1}^\alpha)^{1-\alpha}$), giving $\sum q_k q_{k+1}^{\alpha - 1} \ge F_\alpha(\lambda)^{1/\alpha}(F_\alpha(\lambda) - q_0^\alpha)^{1 - 1/\alpha} > F_\alpha(\lambda)$ since $1 - 1/\alpha < 0$, so $\E_{Q^{(\alpha)}}[X] > \lambda$.
-Finally, differentiating $q_k(\lambda)^\alpha$ gives $\frac{d}{d\lambda} F_\alpha(\lambda) = \frac{\alpha}{\lambda} F_\alpha(\lambda)(\E_{Q^{(\alpha)}}[X] - \lambda)$, whence $\frac{d}{d\lambda} H_\alpha(\Pois(\lambda)) = \frac{\alpha}{\lambda(\alpha-1)}(\lambda - \E_{Q^{(\alpha)}}[X]) > 0$ for all $\alpha \in (0, 1) \cup (1, \infty)$ (and by continuity at $\alpha = 1$).
+
+Finally, for $\alpha \in (0, 1) \cup (1, \infty)$, differentiating $q_k(\lambda)^\alpha$ gives $\frac{d}{d\lambda} F_\alpha(\lambda) = \frac{\alpha}{\lambda} F_\alpha(\lambda)(\E_{Q^{(\alpha)}}[X] - \lambda)$, whence $\frac{d}{d\lambda} H_\alpha(\Pois(\lambda)) = \frac{\alpha}{\lambda(\alpha-1)}(\lambda - \E_{Q^{(\alpha)}}[X]) > 0$.
+At $\alpha = 1$, using $q_k'(\lambda) = q_{k-1} - q_k$ (with $q_{-1} = 0$), $\sum_{k \ge 0} q_k'(\lambda) = 0$, and the elementary inequality $\ln x \ge 1 - 1/x$ (strict for $x \neq 1$), we obtain
+\[
+\frac{d}{d\lambda} H_1(\Pois(\lambda))
+= -\sum_{k=0}^\infty (q_{k-1} - q_k)\ln q_k
+= \sum_{k=0}^\infty q_k \ln\frac{q_k}{q_{k+1}}
+> \sum_{k=0}^\infty (q_k - q_{k+1}) = q_0 = e^{-\lambda} > 0. \qedhere
+\]
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ulc}(b) and (c)]
 Fix $\lambda > 0$ and an integer $M \ge 0$.
 For $\varepsilon \ge 0$ and $r > 0$, define $w_k(\varepsilon, r) := \frac{r^k}{k!} e^{-\varepsilon(k - M)_+}$ and $G(\varepsilon, r) := \sum_{k=0}^\infty (k - \lambda) w_k(\varepsilon, r)$.
-Since $k \mapsto -\varepsilon(k - M)_+$ is concave on $\Z_{\ge 0}$ for every $\varepsilon \ge 0$, the normalized distribution $p_k(\varepsilon, r) := w_k(\varepsilon, r) / \sum_{j \ge 0} w_j(\varepsilon, r)$ satisfies~\eqref{eq:ulc-def} automatically.
-On any neighborhood $|\varepsilon| \le 1/2$, $r \in (\lambda/2, 2\lambda)$, the series for $G$ and its first partial derivatives are uniformly dominated by $\sum (k+1)^2 (2\lambda)^k e^{k/2} / k! < \infty$, so $G$ is $C^1$ with $G(0, \lambda) = 0$ and
+Since $k \mapsto -\varepsilon(k - M)_+$ is concave on $\Z_{\ge 0}$ for every $\varepsilon \ge 0$, the normalized distribution $p_k(\varepsilon, r) := w_k(\varepsilon, r) / \sum_{j \ge 0} w_j(\varepsilon, r)$ satisfies~\eqref{eq:ulc-def}.
+On the neighborhood $|\varepsilon| \le 1/2$, $r \in (\lambda/2, 2\lambda)$, the series for $G$ and its first partial derivatives are uniformly dominated by $\sum (k+1)^2 (2\lambda)^k e^{k/2} / k! < \infty$, so $G$ is $C^1$ with $G(0, \lambda) = 0$ and
 \[
 \partial_r G(0, \lambda) = \frac{1}{\lambda} \sum_{k=0}^\infty k(k - \lambda)\frac{\lambda^k}{k!} = \frac{e^\lambda}{\lambda}\Var_q(X) = e^\lambda > 0,
 \qquad
 \partial_\varepsilon G(0, \lambda) = -e^\lambda \E_q\!\bigl[(X - \lambda)(X - M)_+\bigr].
 \]
-By the implicit function theorem, there is a unique $C^1$ curve $r(\varepsilon)$ near $\varepsilon = 0$ with $r(0) = \lambda$, $G(\varepsilon, r(\varepsilon)) = 0$ (so $p^{(M,\varepsilon)} := p(\varepsilon, r(\varepsilon)) \in \ULC(\lambda)$ for $\varepsilon \ge 0$), and
+By the implicit function theorem, there exist $\varepsilon_0 = \varepsilon_0(\lambda, M) > 0$ and a unique $C^1$ curve $r : (-\varepsilon_0, \varepsilon_0) \to (\lambda/2, 2\lambda)$ with $r(0) = \lambda$, $G(\varepsilon, r(\varepsilon)) = 0$ (so $p^{(M,\varepsilon)} := p(\varepsilon, r(\varepsilon)) \in \ULC(\lambda)$ for $\varepsilon \in [0, \varepsilon_0)$), and
 \begin{equation}\label{eq:rprime}
 r'(0) = -\frac{\partial_\varepsilon G(0, \lambda)}{\partial_r G(0, \lambda)} = \E_q\!\bigl[(X - \lambda)(X - M)_+\bigr].
 \end{equation}
+Because $p_k^{(M,\varepsilon)} \to q_k$ pointwise as $\varepsilon \to 0^+$, Scheff\'e's lemma gives $\|p^{(M,\varepsilon)} - q\|_1 \to 0$.
 Writing $Z(\varepsilon) = \sum_{k \ge 0} w_k(\varepsilon, r(\varepsilon))$, we have $Z'(0)/Z(0) = r'(0) - \E_q[(X - M)_+]$, and therefore for every $k \ge 0$,
 \begin{equation}\label{eq:dlogp}
 \left.\frac{d}{d\varepsilon} \ln p_k^{(M,\varepsilon)}\right|_{\varepsilon = 0}
@@ -380,7 +393,7 @@ Multiplying~\eqref{eq:dlogp} by $\alpha q_k^\alpha$ and summing over $k \ge 0$ g
 &= \frac{r'(0)}{\lambda}\bigl(\E_{Q^{(\alpha)}}[X] - \lambda\bigr) + \E_q[(X - M)_+] - \E_{Q^{(\alpha)}}[(X - M)_+] \\
 &= -\frac{\delta(\lambda, \alpha)}{\lambda}\E_q\!\bigl[(X - \lambda)(X - M)_+\bigr] + \E_q[(X - M)_+] - \E_{Q^{(\alpha)}}[(X - M)_+].
 \end{align*}
-Now choose any integer $M \ge M_0(\lambda, \alpha) := \lfloor \lambda + \lambda / \delta(\lambda, \alpha) \rfloor$.
+Choose any integer $M \ge M_0(\lambda, \alpha) := \lfloor \lambda + \lambda / \delta(\lambda, \alpha) \rfloor$.
 Because $\delta(\lambda, \alpha) > 0$ by Lemma~\ref{lem:skewness}, $M + 1 - \lambda > \lambda / \delta(\lambda, \alpha) > 0$.
 Since $(k - M)_+ = 0$ for $k \le M$ and $k - \lambda \ge M + 1 - \lambda > 0$ for all $k \ge M + 1$, we have $\E_q[(X - \lambda)(X - M)_+] \ge (M + 1 - \lambda)\E_q[(X - M)_+]$.
 Dropping $-\E_{Q^{(\alpha)}}[(X - M)_+] < 0$ yields
@@ -391,7 +404,7 @@ Since $H_\alpha = \frac{1}{1-\alpha}\ln F$ with $1 - \alpha < 0$, $\left.\frac{d
 Thus $H_\alpha(p^{(M,\varepsilon)}) > H_\alpha(\Pois(\lambda))$ for all sufficiently small $\varepsilon > 0$.
 Explicit finite-support exact rational witnesses at $\alpha = 2$ are certified in Certificate~C7: $p = (8/13, 4/13, 1/13) \in \ULC(6/13)$ has $\sum p_k^2 = 81/169 < F_2(6/13)$ with margin exceeding $48/10000$, and for integer mean $\lambda = 1$, $p_k \propto (1, r, r^2/2, r^3/6, (1 - r^2/2 - r^3/3)/3)$ at $r = 51/50$ lies in $\ULC(1)$ and satisfies $\sum p_k^2 < F_2(1)$ with margin exceeding $5/10000$.
 
-For Part~(c), if $\lambda \in \Z_{\ge 1}$ then $\Pois(\lambda)$ maximizes $H_\infty$ over $\ULC(\lambda)$ by~\cite[Theorem~1.1]{JMNS2024}.
+For Part~(c), if $\lambda \in \Z_{\ge 1}$ then $\Pois(\lambda)$ maximizes $H_\infty$ over $\ULC(\lambda)$ by~\cite{JMNS2024} (which proves that $\max_k p_k \ge \mathbb{P}(\Pois(\lambda) = \lambda)$ for every $p \in \ULC(\lambda)$ with integral mean $\lambda$).
 Conversely, suppose $\lambda > 0$ is not an integer, let $m := \lfloor \lambda \rfloor$, and let $\{\lambda\} := \lambda - m \in (0, 1)$.
 Because $q_k / q_{k-1} = \lambda / k > 1$ for $1 \le k \le m$ and $< 1$ for $k \ge m + 1$, $m$ is the unique mode of $\Pois(\lambda)$.
 Choose any integer $M \ge \lfloor \lambda + \lambda / \{\lambda\} \rfloor \ge m$.
@@ -401,7 +414,7 @@ Then $(m - M)_+ = 0$, so substituting $k = m$ into~\eqref{eq:dlogp} and using $m
 &= -\frac{\{\lambda\}}{\lambda}\E_q\!\bigl[(X - \lambda)(X - M)_+\bigr] + \E_q[(X - M)_+] \\
 &\le \left(1 - \frac{\{\lambda\}}{\lambda}(M + 1 - \lambda)\right)\E_q[(X - M)_+] < 0.
 \end{align*}
-Since $p_k^{(M,\varepsilon)} \to q_k$ uniformly in $k \in \Z_{\ge 0}$ as $\varepsilon \to 0^+$ (by Scheff\'e's lemma), for all sufficiently small $\varepsilon > 0$ we have $p_m^{(M,\varepsilon)} = \max_{k \ge 0} p_k^{(M,\varepsilon)} < q_m$, whence $H_\infty(p^{(M,\varepsilon)}) > H_\infty(\Pois(\lambda))$.
+Since $\|p^{(M,\varepsilon)} - q\|_\infty \le \|p^{(M,\varepsilon)} - q\|_1 \to 0$ as $\varepsilon \to 0^+$, for all sufficiently small $\varepsilon > 0$ we have $p_m^{(M,\varepsilon)} = \max_{k \ge 0} p_k^{(M,\varepsilon)} < q_m$, whence $H_\infty(p^{(M,\varepsilon)}) > H_\infty(\Pois(\lambda))$.
 As an exact rational witness, $p = (1/6, 1/3, 1/3, 1/6) \in \ULC(3/2)$ satisfies $\max p_k = 1/3 < \frac{3}{2}e^{-3/2}$ with margin exceeding $13/10000$ (Certificate~C7 and Lean \texttt{ulc\_3\_2\_counterexample}), while $\Bern(1/2) \in \ULC(1/2)$ has $\max p_k = 1/2 < e^{-1/2}$.
 \end{proof}
 
@@ -428,7 +441,7 @@ Each difference vanishes at $0$, and direct differentiation gives
 while $2\operatorname{artanh}(v) = \sum_{j=0}^\infty \frac{2 v^{2j+1}}{2j+1} > 2v + \frac{2}{3}v^3$ for $v \in (0, 1)$.
 \end{proof}
 
-\begin{lemma}[Discrete Heat Generator and Necessity of $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$]\label{lem:heat-necessity}
+\begin{lemma}[Discrete Heat Generator and Failure Outside $\{1\} \cup [\sqrt{2}, \infty)$]\label{lem:heat-necessity}
 Fix $\lambda > 0$.
 For every fixed integer $k \ge 0$, as $n \to \infty$,
 \begin{equation}\label{eq:bin-exp}
@@ -441,7 +454,7 @@ Consequently, for any integers $0 \le a \le b$,
 \lim_{n \to \infty} 2n \sum_{k=a}^b \bigl(b_k^{(n)} - q_k(\lambda)\bigr)
 = \lambda^2\bigl[(q_{a-1} - q_{a-2}) + (q_{b-1} - q_b)\bigr].
 \end{equation}
-In particular, if $\lambda \in (0, 1) \cup (1, \sqrt{2})$, then $B_n(\lambda) \nsuccS \Pois(\lambda)$ for all sufficiently large $n$.
+In particular, if $\lambda \in (0, 1) \cup (1, \sqrt{2})$, then BOTH $B_n(\lambda) \nsuccS \Pois(\lambda)$ and $B_n(\lambda) \nsuccS B_{n+1}(\lambda)$ for all sufficiently large $n$.
 \end{lemma}
 
 \begin{proof}
@@ -455,23 +468,34 @@ Exponentiating gives the first equality in~\eqref{eq:bin-exp}.
 Using $\lambda q_{k-1} = k q_k$ and $\lambda^2 q_{k-2} = k(k-1) q_k$ yields the discrete heat identity $q_k(2\lambda k - k(k-1) - \lambda^2) = -\lambda^2(q_k - 2q_{k-1} + q_{k-2})$, which telescopes over $k \in \{a, \dots, b\}$ to~\eqref{eq:telescope} (both identities are formalized in Lean~4.36.0 as \texttt{discrete\_heat\_generator\_identity} and \texttt{discrete\_heat\_telescoping}).
 
 Now assume $\lambda \in (0, 1)$.
-Then $q_0 > q_1 > q_2 > \cdots$, so for sufficiently large $n$ the unique mode of $B_n(\lambda)$ and $\Pois(\lambda)$ is $k = 0$.
-Taking $a = b = 0$ in~\eqref{eq:telescope} gives $\lim_{n \to \infty} 2n(b_0^{(n)} - q_0) = -\lambda^2 q_0 = -\lambda^2 e^{-\lambda} < 0$, so $b_0^{(n)} < q_0$ for all large $n$, violating top-$1$ majorization.
+For every $n > \frac{\lambda}{1 - \lambda}$, $b_1^{(n)} / b_0^{(n)} = \frac{n\lambda}{n - \lambda} < 1$ and $b_{k+1}^{(n)} / b_k^{(n)}$ decreases in $k$, so $0$ is the unique mode of $B_n(\lambda)$, $B_{n+1}(\lambda)$, and $\Pois(\lambda)$.
+Since $x \mapsto (1 - \lambda/x)^x$ is strictly increasing on $(\lambda, \infty)$ with limit $e^{-\lambda}$, we have $b_0^{(n)} < b_0^{(n+1)} < q_0$ for all $n > \frac{\lambda}{1 - \lambda}$, violating top-$1$ majorization against both $B_{n+1}(\lambda)$ and $\Pois(\lambda)$.
+
 Next assume $\lambda \in (1, \sqrt{2})$.
-Then $q_1 = \lambda e^{-\lambda} > q_0 = e^{-\lambda} > \frac{\lambda^2}{2}e^{-\lambda} = q_2 > q_3 > \cdots$, so the unique top-$2$ set of both $\Pois(\lambda)$ and $B_n(\lambda)$ (for large $n$) is $\{0, 1\}$.
-Taking $a = 0, b = 1$ in~\eqref{eq:telescope} yields
+Then $q_1 = \lambda e^{-\lambda} > q_0 = e^{-\lambda} > \frac{\lambda^2}{2}e^{-\lambda} = q_2 > q_3 > \cdots$, and for $B_n(\lambda)$ we have $b_1^{(n)} > b_0^{(n)}$ for all $n \ge 2$, $b_1^{(n)} > b_2^{(n)}$ for all $n \ge 3$, and
 \[
-\lim_{n \to \infty} 2n\bigl((b_0^{(n)} + b_1^{(n)}) - (q_0 + q_1)\bigr) = \lambda^2(q_0 - q_1) = \lambda^2(1 - \lambda)e^{-\lambda} < 0,
+b_0^{(n)} > b_2^{(n)} \iff 2(n - \lambda)^2 > n(n - 1)\lambda^2 \iff (2 - \lambda^2)n^2 - (4\lambda - \lambda^2)n + 2\lambda^2 > 0,
 \]
-violating top-$2$ majorization for all sufficiently large $n$.
+which holds for every $n > \frac{4\lambda - \lambda^2}{2 - \lambda^2}$ (giving the onset scaling $\Theta((\sqrt{2} - \lambda)^{-1})$ as $\lambda \to \sqrt{2}^-$).
+Thus $\{0, 1\}$ is the unique top-$2$ set of $B_n(\lambda)$, $B_{n+1}(\lambda)$, and $\Pois(\lambda)$ for all $n > \max\bigl(3, \frac{4\lambda - \lambda^2}{2 - \lambda^2}\bigr)$.
+Taking $a = 0, b = 1$ in~\eqref{eq:telescope} gives $\lim_{n \to \infty} 2n\bigl((b_0^{(n)} + b_1^{(n)}) - (q_0 + q_1)\bigr) = \lambda^2(1 - \lambda)e^{-\lambda} < 0$, so $B_n(\lambda) \nsuccS \Pois(\lambda)$ for all sufficiently large $n$.
+For consecutive comparisons, define $h(x) := (1 - \lambda/x)^{x-1}(\lambda + 1 - \lambda/x)$ for $x > \lambda$, so $h(n) = b_0^{(n)} + b_1^{(n)}$.
+Differentiating directly yields
+\[
+\frac{h'(x)}{h(x)} = \ln\!\left(1 - \frac{\lambda}{x}\right) + \frac{\lambda(x - 1)}{x(x - \lambda)} + \frac{\lambda}{x\bigl(x(\lambda + 1) - \lambda\bigr)}
+= \frac{\lambda^2(\lambda - 1)}{2(\lambda + 1) x^2} + O_\lambda(x^{-3}) \qquad (x \to \infty).
+\]
+Because $\lambda > 1$, the leading coefficient $\frac{\lambda^2(\lambda - 1)}{2(\lambda + 1)}$ is strictly positive, so $h'(x) > 0$ for all sufficiently large $x$.
+Hence $b_0^{(n)} + b_1^{(n)} = h(n) < h(n + 1) = b_0^{(n+1)} + b_1^{(n+1)}$ for all sufficiently large $n$, proving $B_n(\lambda) \nsuccS B_{n+1}(\lambda)$ for all sufficiently large $n$.
 \end{proof}
 
 We now prove sufficiency in Theorem~\ref{thm:schur}.
 If $n = \lambda \in \Z_{\ge 1}$, then $B_\lambda(\lambda) = \delta_\lambda$ trivially majorizes $B_{\lambda + 1}(\lambda)$, so we assume $n > \lambda$.
-We use the classical cumulative distribution comparison of Anderson and Samuels~\cite[Theorem~2.1]{AndersonSamuels1967}: for every $\lambda > 0$, integer $n > \lambda$, and integer $c \in \{0, \dots, n\}$,
+We invoke the cumulative distribution comparison of Anderson and Samuels~\cite[Theorem~2.1]{AndersonSamuels1967}: for every real $\lambda > 0$, integer $n > \lambda$, and integer $c \in \{0, \dots, n - 1\}$,
 \begin{equation}\label{eq:anderson-samuels}
-D(c) < 0 \quad \text{if } c \le \lambda - 1, \qquad\qquad D(c) > 0 \quad \text{if } c \ge \lambda.
+D(c) < 0 \quad \text{whenever } c \le \lambda - 1, \qquad\qquad D(c) > 0 \quad \text{whenever } c \ge \lambda
 \end{equation}
+(and at $c = n$, $D(n) = 1 - (1 - (\lambda/(n+1))^{n+1}) = (\lambda/(n+1))^{n+1} > 0$ directly).
 Furthermore, the ratio $r_k := b_k^{(n)} / b_k^{(n+1)}$ satisfies
 \[
 \frac{r_{k+1}}{r_k} = \frac{n - k}{n + 1 - k} \cdot \frac{n + 1 - \lambda}{n - \lambda} \qquad (0 \le k \le n - 1),
@@ -516,9 +540,9 @@ For $k = 2 + m$ ($m \ge 0$), applying Lemma~\ref{lem:pade-log}\eqref{eq:L3} with
 \begin{align*}
 \Phi_{\mathrm{lo}}\!\left(1, k, \frac{k+1}{k+3}\right)
 &> \left(\frac{2}{y_1} + \frac{2}{3 y_1^3}\right) - k\left(\frac{2}{y_2} + \frac{2}{3 y_2(y_2^2 - 1)}\right) \\
-&= \frac{2m^6 + 36m^5 + 262m^4 + 980m^3 + 1966m^2 + 1972m + 752}{D_2(m)} > 0,
+&= \frac{2m^6 + 36m^5 + 262m^4 + 980m^3 + 1966m^2 + 1972m + 752}{3 y_1^3 y_2(y_2^2 - 1)} > 0,
 \end{align*}
-where every coefficient of the numerator and denominator $D_2(m)$ is strictly positive (Certificate~C2 and Lean \texttt{lower\_mode\_poly\_pos}).
+where every coefficient of the numerator and denominator is strictly positive (Certificate~C2 and Lean \texttt{lower\_mode\_poly\_pos}).
 
 \emph{Subcase B: $m_* = a := \lceil \lambda \rceil \ge 1$ (with $\lambda < a$).}
 Write $k := n - a \ge 0$ and $s := a - \lambda \in (0, 1)$.
@@ -529,19 +553,19 @@ For $k \ge 1$, equation~\eqref{eq:log-ratio-general} gives
 \Phi_{\mathrm{hi}}(a, k, s) := (a + k)\ln\!\left(1 + \frac{1}{a + k}\right) - k\ln\!\left(1 + \frac{1}{k + s}\right) - \ln\!\left(1 + \frac{s}{k + 1}\right).
 \]
 Differentiation yields $\partial_s \Phi_{\mathrm{hi}} = \frac{-s}{(k+s)(k+1+s)} < 0$, so $\Phi_{\mathrm{hi}}$ is minimized at $s = s_{\max} := \frac{a}{a + k + 2}$.
-Writing $a = 1 + A$ and $k = 1 + K$ ($A, K \ge 0$) and applying~\eqref{eq:L1} to the first and third terms and~\eqref{eq:L3} to the second term produces a rational lower bound whose numerator is a degree-$9$ polynomial in $(A, K)$ with $48$ strictly positive integer terms and minimum coefficient $72$, and whose denominator is a degree-$10$ polynomial with $56$ strictly positive integer terms (Certificate~C3).
+Writing $a = 1 + A$ and $k = 1 + K$ ($A, K \ge 0$) and applying~\eqref{eq:L1} to the first and third terms and~\eqref{eq:L3} to the second term produces an explicit rational lower bound whose degree-$9$ numerator polynomial in $(A, K)$ has $48$ strictly positive integer terms and minimum coefficient $72$, and whose factored denominator is manifestly positive (displayed in full in Appendix~\ref{app:certs} and verified in Certificate~C3).
 Hence $\Phi_{\mathrm{hi}}(a, k, s) > 0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:schur}]
 We prove $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$.
 For $(1) \Rightarrow (2)$, transitivity gives $B_n(\lambda) \succS B_N(\lambda)$ for all $N > n$; since $B_N(\lambda) \to \Pois(\lambda)$ in $\ell^1$ as $N \to \infty$ and for each fixed $m \ge 1$ the top-$m$ sum is $\ell^1$-continuous, passing to $N \to \infty$ yields $B_n(\lambda) \succS \Pois(\lambda)$ for all $n \ge \lceil \lambda \rceil$.
-The implication $(2) \Rightarrow (3)$ is Lemma~\ref{lem:heat-necessity}.
+The implication $(2) \Rightarrow (3)$ and the final assertion on $(0, 1) \cup (1, \sqrt{2})$ follow from Lemma~\ref{lem:heat-necessity}.
 
 It remains to prove $(3) \Rightarrow (1)$.
 Fix $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$ and an integer $n > \lambda$.
-To prove $B_n(\lambda) \succS B_{n+1}(\lambda)$, it suffices to show that for every $m \in \{1, \dots, n+1\}$ and any top-$m$ set $I_m$ of $B_{n+1}(\lambda)$, we have $\sum_{k \in I_m} d_k \ge 0$ (since $\sum_{j=1}^m b_{[j]}^{(n)} \ge \sum_{k \in I_m} b_k^{(n)}$).
-Because $B_{n+1}(\lambda)$ is log-concave and hence unimodal, every top-$m$ set $I_m$ can be chosen as a contiguous integer interval $I_m = \{a, \dots, b\}$ containing a mode $m_*$ of $B_{n+1}(\lambda)$.
+Because $B_{n+1}(\lambda)$ is log-concave and hence unimodal, for each $m \in \{1, \dots, n + 1\}$ there exists a contiguous top-$m$ index set $I_m = \{a, \dots, b\}$ of $B_{n+1}(\lambda)$ containing a mode $m_*$ of $B_{n+1}(\lambda)$.
+To prove $B_n(\lambda) \succS B_{n+1}(\lambda)$, it suffices to verify $\sum_{k \in I_m} d_k \ge 0$ for one such contiguous top-$m$ set $I_m$ for each $m$ (since $\sum_{j=1}^m b_{[j]}^{(n)} \ge \sum_{k \in I_m} b_k^{(n)}$).
 
 \emph{Case $\lambda = 1$ ($n \ge 2$).}
 Here $b_1^{(n+1)} = (1 - \frac{1}{n+1})^n > (1 - \frac{1}{n+1})^{n+1} = b_0^{(n+1)} > \frac{n}{2(n+1)}(1 - \frac{1}{n+1})^{n-1} = b_2^{(n+1)} > \cdots$.
@@ -562,7 +586,7 @@ Every term $d_k$ for $k \notin I_m$ is negative by~\eqref{eq:sign-pattern}, so $
 If $a \le \lambda$, then $a - 1 \le \lambda - 1$, so $D(a - 1) < 0$ by~\eqref{eq:anderson-samuels}; since $d_k < 0$ for $k > b > k_2$, we obtain $\sum_{k=a}^b d_k = -D(a - 1) + \sum_{k=b+1}^{n+1} (-d_k) > 0$.
 Suppose instead that $a > \lambda$.
 Since $a \le m_* \le \lceil \lambda \rceil$, we must have $a = \lceil \lambda \rceil = m_*$, and because $I_m = \{a, \dots, b\}$ is a top-$m$ set with $b > a$ and $a - 1 \notin I_m$, we must have $b_{a+1}^{(n+1)} \ge b_{a-1}^{(n+1)}$.
-We split into two subcases according to whether $a = n$ or $a < n$:
+We split into two subcases:
 \begin{itemize}
 \item \emph{Subcase 3a ($a = n$, $b = n + 1$, $I_2 = \{n, n+1\}$).}
 Writing $u := n + 1 - \lambda \in (1, 2)$, the condition $b_{n+1}^{(n+1)} \ge b_{n-1}^{(n+1)}$ becomes $\lambda^2 \ge \frac{n(n+1)}{2} u^2$, i.e.\ $u \le \frac{n + 1}{1 + \sqrt{n(n+1)/2}}$.
@@ -583,7 +607,7 @@ First, setting $s := a - \lambda \in (0, 1)$, we have $\lambda < a$ and $n + 1 -
 \]
 (Lean \texttt{case3b\_neighbor\_ratio}), which forces $b = a + 1$ since $a - 1 \notin I_m$.
 Second, the condition $b_{a+1}^{(n+1)} \ge b_{a-1}^{(n+1)}$ is equivalent to $(k + 1)(k + 2)(a - s)^2 \ge a(a + 1)(k + 1 + s)^2$.
-Because $s > 0$, this gives $(k + 1)(k + 2) a^2 > a(a + 1)(k + 1)^2$, i.e.\ $(k + 2)a > (a + 1)(k + 1)$, hence $a \ge k + 2$.
+Because $s > 0$, this gives $(k + 1)(k + 2) a^2 > a(a + 1)(k + 1)^2$, hence $a \ge k + 2$.
 Expanding $a(a + 1)(k + 1 + s)^2 - (k + 1)(k + 2)(a - s)^2 \le 0$ gives
 \[
 -a(k + 1)(a - k - 1) + 2s\, a(k + 1)(a + k + 3) + s^2\bigl(a(a + 1) - (k + 1)(k + 2)\bigr) \le 0.
@@ -596,9 +620,8 @@ By~\eqref{eq:log-ratio-general} at $j = a + 1$,
 \[
 \ln\frac{b_{a+1}^{(n)}}{b_{a+1}^{(n+1)}} = (a + k)\ln\!\left(1 + \frac{1}{a + k}\right) - (k - 1)\ln\!\left(1 + \frac{1}{k + s}\right) - \ln\!\left(1 + \frac{1 + s}{k}\right),
 \]
-whose $s$-derivative is $\frac{-1 - s}{(k + 1 + s)(k + s)} < 0$.
-Thus it is minimized at $s = s_{\mathrm{ub}}$.
-Writing $k = 1 + K$ and $a = k + 2 + A$ ($K, A \ge 0$) and applying~\eqref{eq:L1} to the first term and~\eqref{eq:L3} to the second and third terms produces a rational lower bound whose numerator is a degree-$13$ polynomial in $(K, A)$ with $90$ strictly positive integer terms and minimum coefficient $4608$, and whose denominator has $99$ strictly positive integer terms (Certificate~C4).
+whose $s$-derivative is $\frac{-1 - s}{(k + 1 + s)(k + s)} < 0$, so it is minimized at $s = s_{\mathrm{ub}}$.
+Writing $k = 1 + K$ and $a = k + 2 + A$ ($K, A \ge 0$) and applying~\eqref{eq:L1} to the first term and~\eqref{eq:L3} to the second and third terms produces a rational lower bound (Appendix~\ref{app:certs}, Certificate~C4) whose degree-$13$ numerator in $(K, A)$ has $90$ strictly positive integer terms ($\min = 4608$) and manifestly positive factored denominator.
 Hence $d_{a+1} > 0$, contradicting $b = a + 1 > k_2$.
 \end{itemize}
 
@@ -617,59 +640,50 @@ First,
 > \frac{(k + 2)(k + 3)}{(k + 1)^2} \cdot \frac{b^2}{b^2 - 1} > 1
 \]
 (Lean \texttt{case4\_neighbor\_ratio}), which forces $a = b - 1$ (so $I_2 = \{b - 1, b\}$) since $b + 1 \notin I_m$.
-Second, the inequality $b_{b-1}^{(n+1)} \ge b_{b+1}^{(n+1)}$ is equivalent to $b(b + 1)(k + 1 - t)^2 \ge (k + 1)(k + 2)(b + t)^2$.
-Because $t > 0$, this forces $b(b + 1)(k + 1)^2 > (k + 1)(k + 2)b^2$, so $k \ge b$ (in particular $k \ge b - 1$).
-Expanding $(k + 1)(k + 2)(b + t)^2 - b(b + 1)(k + 1 - t)^2 \le 0$ yields
-\[
--b(k + 1)(k + 1 - b) + 2t\, b(k + 1)(b + k + 3) + t^2\bigl((k + 1)(k + 2) - b(b + 1)\bigr) \le 0,
-\]
-and dropping the positive $t^2$ term gives $t < \frac{k + 1 - b}{2(b + k + 3)} < \frac{k + 1 - b}{2(b + k + 2)} =: t_{\mathrm{ub}} < \frac{1}{2}$.
+Second, the inequality $b_{b-1}^{(n+1)} \ge b_{b+1}^{(n+1)}$ is equivalent to $b(b + 1)(k + 1 - t)^2 \ge (k + 1)(k + 2)(b + t)^2$, which for $t > 0$ forces $k \ge b$ (in particular $k \ge b - 1$).
+Expanding $(k + 1)(k + 2)(b + t)^2 - b(b + 1)(k + 1 - t)^2 \le 0$ and dropping the positive $t^2$ term yields $t < \frac{k + 1 - b}{2(b + k + 3)} < \frac{k + 1 - b}{2(b + k + 2)} =: t_{\mathrm{ub}} < \frac{1}{2}$.
 Now write
 \[
 \ln\frac{b_{b-1}^{(n)} + b_b^{(n)}}{b_{b-1}^{(n+1)} + b_b^{(n+1)}} = \Phi_{\mathrm{lo}}(b, k, t) + \ln\frac{c_n(t)}{c_{n+1}(t)},
 \]
 where $c_n(t) := 1 + \frac{b(k - t)}{(k + 1)(b + t)}$ and $c_{n+1}(t) := 1 + \frac{b(k + 1 - t)}{(k + 2)(b + t)}$.
-Substituting $b = 2 + B$, $k = 1 + B + D$ ($B, D \ge 0$), and $t = \frac{T}{2(1 + T)}$ ($T > 0$, covering all $t \in (0, 1/2)$), the negative $t$-derivative $-\frac{\partial}{\partial t}\bigl(\Phi_{\mathrm{lo}} + \ln(c_n / c_{n+1})\bigr)$ is a rational function whose numerator has $90$ strictly positive integer terms (minimum coefficient $64$) and strictly positive denominator (Certificate~C5).
+Substituting $b = 2 + B$, $k = 1 + B + D$ ($B, D \ge 0$), and $t = \frac{T}{2(1 + T)}$ ($T > 0$, covering all $t \in (0, 1/2)$), the negative $t$-derivative $-\frac{\partial}{\partial t}\bigl(\Phi_{\mathrm{lo}} + \ln(c_n / c_{n+1})\bigr)$ has a numerator with $90$ strictly positive integer terms ($\min = 64$) and strictly positive denominator (Appendix~\ref{app:certs}, Certificate~C5).
 Hence the log-ratio is strictly decreasing in $t$ on $(0, 1/2)$ and minimized at $t = t_{\mathrm{ub}}$.
-At $t = t_{\mathrm{ub}}$, $w := c_{n+1} / c_n - 1 > 0$ has strictly positive numerator and denominator in $(B, D)$; rewriting $\Phi_{\mathrm{lo}} = (b+k)\ln(1 + \frac{1}{b+k}) + \ln(1 + \frac{t}{k+1-t}) - k\ln(1 + \frac{1}{k-t})$ and applying~\eqref{eq:L1} to the first two terms, \eqref{eq:L3} to the third term, and $-\ln(1 + w) \ge -w$ gives a rational lower bound whose degree-$15$ numerator in $(B, D)$ has $133$ strictly positive integer terms (minimum coefficient $6480$) and whose degree-$16$ denominator has $152$ strictly positive integer terms (Certificate~C5).
+At $t = t_{\mathrm{ub}}$, $w := c_{n+1} / c_n - 1 > 0$ (Appendix~\ref{app:certs}); rewriting $\Phi_{\mathrm{lo}} = (b+k)\ln(1 + \frac{1}{b+k}) + \ln(1 + \frac{t}{k+1-t}) - k\ln(1 + \frac{1}{k-t})$ and applying~\eqref{eq:L1}, \eqref{eq:L3}, and $-\ln(1 + w) \ge -w$ gives a rational lower bound whose degree-$15$ numerator in $(B, D)$ has $133$ strictly positive integer terms ($\min = 6480$) and manifestly positive factored denominator (Appendix~\ref{app:certs}, Certificate~C5).
 Therefore $b_{b-1}^{(n)} + b_b^{(n)} > b_{b-1}^{(n+1)} + b_b^{(n+1)}$, completing Configuration~4 and Theorem~\ref{thm:schur}. \qedhere
 \end{itemize}
 \end{proof}
 
 \section{Proof of Theorem~\texorpdfstring{\ref{thm:bin-renyi}}{3} (Binomial R\'enyi-Entropy Phase Diagram)}
 
-\subsection{Proof of Part~(a): Universal Monotonicity for \texorpdfstring{$\lambda \ge 1$}{lambda >= 1} and Strict Separation}
+\subsection{Proof of Part~(a): Monotonicity and Strict Separation on \texorpdfstring{$(1, \sqrt{2})$}{(1, sqrt(2))}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bin-renyi}(a)]
 Fix $\lambda > 0$ and an integer $n \ge \lceil \lambda \rceil$.
 If $n = \lambda$, then $B_n(\lambda) = \delta_n$ has $H_\alpha(B_n(\lambda)) = 0 < H_\alpha(B_{n+1}(\lambda))$ for every $\alpha \in (0, \infty]$, so assume $n > \lambda$.
 
-First suppose $\alpha \in (0, 1]$ (valid for all $\lambda > 0$).
+First suppose $\alpha \in (0, 1]$ (for any $\lambda > 0$).
 By~\eqref{eq:sign-pattern}, $d_k = b_k^{(n)} - b_k^{(n+1)}$ has zero total mass, zero first moment, and sign pattern $(-, +, -)$ on $\{0, \dots, n+1\}$.
 For $\alpha \in (0, 1)$ ($\beta := 1 - \alpha$), $\phi(k) := (b_k^{(n+1)})^{-\beta}$ satisfies
 \[
 \frac{\phi(k+1)\phi(k-1)}{\phi(k)^2} = \left(\frac{k + 1}{k}\cdot\frac{n + 2 - k}{n + 1 - k}\right)^\beta > 1 \qquad (1 \le k \le n),
 \]
 so $\phi$ is strictly discrete-convex by AM-GM; at $\alpha = 1$, $\phi(k) := -\ln b_k^{(n+1)}$ satisfies $\phi(k+1) - 2\phi(k) + \phi(k-1) = \ln\bigl(\frac{k+1}{k}\frac{n+2-k}{n+1-k}\bigr) > 0$.
-Applying the exact same affine secant argument as in Lemma~\ref{lem:karlin-yu}(ii) (Lean \texttt{discrete\_karlin\_yu\_nonpos}) together with the concavity of $t \mapsto t^\alpha$ (or $-t \ln t$ at $\alpha = 1$) gives $\sum (b_k^{(n+1)})^\alpha - \sum (b_k^{(n)})^\alpha \ge B_\alpha(B_n(\lambda) \| B_{n+1}(\lambda)) > 0$, hence $H_\alpha(B_n(\lambda)) < H_\alpha(B_{n+1}(\lambda))$.
+Applying the affine secant argument of Lemma~\ref{lem:karlin-yu}(ii) together with concavity of $t \mapsto t^\alpha$ (or $-t \ln t$ at $\alpha = 1$) gives $\sum (b_k^{(n+1)})^\alpha - \sum (b_k^{(n)})^\alpha \ge B_\alpha(B_n(\lambda) \| B_{n+1}(\lambda)) > 0$, hence $H_\alpha(B_n(\lambda)) < H_\alpha(B_{n+1}(\lambda))$.
 
-For $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$ and $\alpha \in (1, \infty]$, Theorem~\ref{thm:schur} gives $B_n(\lambda) \succS B_{n+1}(\lambda)$, which implies $H_\alpha(B_n(\lambda)) \le H_\alpha(B_{n+1}(\lambda))$ (strictly because $B_n(\lambda) \neq B_{n+1}(\lambda)$ and $t \mapsto t^\alpha$ is strictly convex for $\alpha \in (1, \infty)$, while for $\alpha = \infty$ strictness follows from Lemma~\ref{lem:mode-dom}, with the sole tie $b_1^{(2)}(3/2) = b_1^{(3)}(3/2) = 3/8$ strictly dominated by $\max_k b_k^{(2)}(3/2) = b_2^{(2)}(3/2) = 9/16 > 3/8$).
+For $\lambda \in \{1\} \cup [\sqrt{2}, \infty)$ and $\alpha \in (1, \infty]$, Theorem~\ref{thm:schur} gives $B_n(\lambda) \succS B_{n+1}(\lambda)$, which implies $H_\alpha(B_n(\lambda)) < H_\alpha(B_{n+1}(\lambda))$ (strictly because $B_n(\lambda) \neq B_{n+1}(\lambda)$ and $t \mapsto t^\alpha$ is strictly convex for $\alpha \in (1, \infty)$, while for $\alpha = \infty$ strictness follows from Lemma~\ref{lem:mode-dom}, with the sole tie $b_1^{(2)}(3/2) = b_1^{(3)}(3/2) = 3/8$ strictly dominated by $\max_k b_k^{(2)}(3/2) = b_2^{(2)}(3/2) = 9/16 > 3/8$).
 
 Now fix $\lambda \in (1, \sqrt{2})$ and an integer $n \ge 2$.
 At $\alpha = \infty$, let $m_*$ be any mode of $B_{n+1}(\lambda)$; by Lemma~\ref{lem:mode-dom} (since $\lambda \neq 3/2$), $\max_k b_k^{(n)} \ge b_{m_*}^{(n)} > b_{m_*}^{(n+1)} = \max_k b_k^{(n+1)}$, whence $H_\infty(B_n(\lambda)) < H_\infty(B_{n+1}(\lambda))$.
 
 Now fix $\alpha \in (1, \infty)$ and set $\gamma := \alpha - 1 > 0$.
-If $b_0^{(n+1)} \le b_2^{(n+1)}$, then $I_2 = \{1, 2\}$ (not $\{0, 1\}$), and the Configuration~1 to Configuration~4 proof of Theorem~\ref{thm:schur} applies verbatim (the sole place $\lambda \ge \sqrt{2}$ entered Theorem~\ref{thm:schur} was Configuration~4 with $b = 1$, precisely to ensure $b_2^{(n+1)} > b_0^{(n+1)}$), yielding $B_n(\lambda) \succS B_{n+1}(\lambda)$ and hence $H_\alpha(B_n(\lambda)) < H_\alpha(B_{n+1}(\lambda))$.
+If $b_0^{(n+1)} \le b_2^{(n+1)}$, then $I_2 = \{1, 2\}$ is a valid contiguous top-$2$ set of $B_{n+1}(\lambda)$ (even in the tie case $b_0^{(n+1)} = b_2^{(n+1)}$), and the Configuration~1 to Configuration~4 proof of Theorem~\ref{thm:schur} applies verbatim (the sole place $\lambda \ge \sqrt{2}$ entered Theorem~\ref{thm:schur} was Configuration~4 with $b = 1$, to rule out $I_2 = \{0, 1\}$), yielding $B_n(\lambda) \succS B_{n+1}(\lambda)$ and hence $H_\alpha(B_n(\lambda)) < H_\alpha(B_{n+1}(\lambda))$.
 
 Assume therefore that $b_0^{(n+1)} > b_2^{(n+1)}$.
 Since $1 < \lambda < \sqrt{2} < 3/2$ and $n \ge 2$, we have $b_1^{(n+1)} / b_0^{(n+1)} = \frac{(n+1)\lambda}{n+1-\lambda} > \lambda > 1$ and $b_2^{(n+1)} / b_1^{(n+1)} = \frac{n\lambda}{2(n+1-\lambda)} < 1$ (since $(n + 2)\lambda < \frac{3}{2}(n + 2) \le 2n + 2$ for $n \ge 2$).
 Hence the strict decreasing order of $B_{n+1}(\lambda)$ is $(\pi(1), \pi(2), \pi(3), \dots) = (1, 0, 2, 3, \dots, n + 1)$.
 Write $S_m := \sum_{j=1}^m d_{\pi(j)}$ for the top-$m$ partial sums of $d_k = b_k^{(n)} - b_k^{(n+1)}$.
-Then:
-\begin{itemize}
-\item $S_1 = b_1^{(n)} - b_1^{(n+1)} > 0$ by Lemma~\ref{lem:mode-dom};
-\item for every $m \ge 3$, $\{\pi(1), \dots, \pi(m)\} = \{0, 1, \dots, m - 1\}$ has $m - 1 \ge 2 > \lambda$, so $S_m = D(m - 1) > 0$ by~\eqref{eq:anderson-samuels} (and $S_{n+2} = 0$).
-\end{itemize}
+Then $S_1 = b_1^{(n)} - b_1^{(n+1)} > 0$ by Lemma~\ref{lem:mode-dom}, and for every $m \ge 3$, $\{\pi(1), \dots, \pi(m)\} = \{0, 1, \dots, m - 1\}$ has $m - 1 \ge 2 > \lambda$, so $S_m = D(m - 1) > 0$ by~\eqref{eq:anderson-samuels} (with $S_{n+2} = 0$).
 By convexity of $t \mapsto t^\alpha$ on $[0, \infty)$ and Abel summation by parts,
 \begin{align*}
 \sum_{k=0}^{n+1} \bigl((b_k^{(n)})^\alpha - (b_k^{(n+1)})^\alpha\bigr)
@@ -679,12 +693,12 @@ By convexity of $t \mapsto t^\alpha$ on $[0, \infty)$ and Abel summation by part
 \end{align*}
 If $S_2 \ge 0$, the right-hand side is strictly positive immediately.
 Suppose $S_2 < 0$.
-Factoring out $(b_0^{(n+1)})^\gamma > 0$ and applying the elementary inequalities $u^\gamma - 1 \ge \gamma \ln u$ (for $u := b_1^{(n+1)} / b_0^{(n+1)} > 1$) and $1 - v^{-\gamma} \le \gamma \ln v$ (for $v := b_0^{(n+1)} / b_2^{(n+1)} > 1$) gives
+Factoring out $(b_0^{(n+1)})^\gamma > 0$ and applying $u^\gamma - 1 \ge \gamma \ln u$ (for $u := b_1^{(n+1)} / b_0^{(n+1)} > 1$) and $1 - v^{-\gamma} \le \gamma \ln v$ (for $v := b_0^{(n+1)} / b_2^{(n+1)} > 1$) gives
 \[
 \frac{1}{\alpha\gamma (b_0^{(n+1)})^\gamma} \sum_{k=0}^{n+1} \bigl((b_k^{(n)})^\alpha - (b_k^{(n+1)})^\alpha\bigr)
 \ge S_1 \ln\frac{b_1^{(n+1)}}{b_0^{(n+1)}} + S_2 \ln\frac{b_0^{(n+1)}}{b_2^{(n+1)}}.
 \]
-Since $b_1^{(n+1)} / b_0^{(n+1)} = \frac{(n+1)\lambda}{n+1-\lambda} > \lambda$ (and $S_1 > 0$) while $b_0^{(n+1)} / b_2^{(n+1)} = \frac{2(n+1-\lambda)^2}{n(n+1)\lambda^2} < \frac{2}{\lambda^2}$ (since $n + 1 - \lambda < n < \sqrt{n(n+1)}$ for $\lambda > 1$, and $S_2 < 0$), we obtain
+Since $b_1^{(n+1)} / b_0^{(n+1)} = \frac{(n+1)\lambda}{n+1-\lambda} > \lambda$ ($S_1 > 0$) while $b_0^{(n+1)} / b_2^{(n+1)} = \frac{2(n+1-\lambda)^2}{n(n+1)\lambda^2} < \frac{2}{\lambda^2}$ ($S_2 < 0$), we obtain
 \[
 S_1 \ln\frac{b_1^{(n+1)}}{b_0^{(n+1)}} + S_2 \ln\frac{b_0^{(n+1)}}{b_2^{(n+1)}}
 > S_1 \ln\lambda + S_2 \ln\frac{2}{\lambda^2}
@@ -695,21 +709,16 @@ where $c(\lambda) := \frac{\ln(2/\lambda^2)}{\ln(2/\lambda)} \in (0, 1)$ and
 G_c(x) := \lambda\!\left(1 - \frac{\lambda}{x}\right)^{x-1} + c\!\left(1 - \frac{\lambda}{x}\right)^x
 = \left(1 - \frac{\lambda}{x}\right)^{x-1}\!\left(\lambda + c\!\left(1 - \frac{\lambda}{x}\right)\right) \qquad (x \ge 2).
 \]
-It therefore suffices to prove $\frac{d}{dx} \ln G_{c(\lambda)}(x) < 0$ for all $x \ge 2$ and $\lambda \in (1, \sqrt{2})$.
 Differentiating gives
 \[
 \frac{d}{dx}\ln G_c(x) = \ln\!\left(1 - \frac{\lambda}{x}\right) + \frac{\lambda(x - 1)}{x(x - \lambda)} + \frac{c\lambda}{x\bigl(x(\lambda + c) - c\lambda\bigr)}.
 \]
-Notice that $\frac{\partial}{\partial c}\frac{c}{x(\lambda + c) - c\lambda} = \frac{\lambda x}{(x(\lambda + c) - c\lambda)^2} > 0$, so replacing $c(\lambda)$ by any strictly larger rational upper bound $\bar{c}(\lambda) > c(\lambda)$ strictly increases the right-hand side.
-We claim that on $(1, \sqrt{2})$,
-\[
-c(\lambda) < \bar{c}(\lambda) := \frac{2 - \lambda^2}{2 - \lambda}.
-\]
-Indeed, $c(\lambda) < \bar{c}(\lambda)$ is equivalent to $f(\lambda) := (\lambda^2 - \lambda)\ln 2 - (\lambda^2 - 2\lambda + 2)\ln\lambda < 0$.
-We have $f(1) = f(\sqrt{2}) = 0$, and $f''(\lambda) = 2\ln(2/\lambda) - 3 + 2/\lambda + 2/\lambda^2$ satisfies $f'''(\lambda) = -2/\lambda - 2/\lambda^2 - 4/\lambda^3 < 0$, so $f''$ is strictly decreasing on $[1, \sqrt{2}]$ with minimum $f''(\sqrt{2}) = \ln 2 + \sqrt{2} - 2 > 107/1000 > 0$ (certified by exact rational interval arithmetic in Certificate~C6).
+Since $\frac{\partial}{\partial c}\frac{c}{x(\lambda + c) - c\lambda} = \frac{\lambda x}{(x(\lambda + c) - c\lambda)^2} > 0$, replacing $c(\lambda)$ by any strictly larger upper bound $\bar{c}(\lambda) > c(\lambda)$ strictly increases the right-hand side.
+On $(1, \sqrt{2})$, $c(\lambda) < \bar{c}(\lambda) := \frac{2 - \lambda^2}{2 - \lambda}$ is equivalent to $f(\lambda) := (\lambda^2 - \lambda)\ln 2 - (\lambda^2 - 2\lambda + 2)\ln\lambda < 0$.
+We have $f(1) = f(\sqrt{2}) = 0$, and $f''(\lambda) = 2\ln(2/\lambda) - 3 + 2/\lambda + 2/\lambda^2$ satisfies $f'''(\lambda) = -2/\lambda - 2/\lambda^2 - 4/\lambda^3 < 0$, so $f''$ is strictly decreasing on $[1, \sqrt{2}]$ with minimum $f''(\sqrt{2}) = \ln 2 + \sqrt{2} - 2 > 107/1000 > 0$ (Certificate~C6).
 Hence $f$ is strictly convex on $[1, \sqrt{2}]$ and therefore strictly negative on $(1, \sqrt{2})$.
 
-Finally, substituting $c = \bar{c}(\lambda)$ and bounding $\ln(1 - \lambda/x)$ from above by Lemma~\ref{lem:pade-log}\eqref{eq:L2} with $u = \lambda/x \in (0, 1)$, and setting $x = 2 + y$ ($y \ge 0$) and $\lambda = 1 + t$ ($t \in (0, \sqrt{2} - 1) \subset (0, 1/2)$), we obtain the exact rational identity
+Substituting $c = \bar{c}(\lambda)$, bounding $\ln(1 - \lambda/x)$ from above by Lemma~\ref{lem:pade-log}\eqref{eq:L2} with $u = \lambda/x \in (0, 1)$, and setting $x = 2 + y$ ($y \ge 0$) and $\lambda = 1 + t$ ($t \in (0, \sqrt{2} - 1) \subset (0, 1/2)$), we obtain the exact rational identity
 \[
 \frac{d}{dx}\ln G_{c(\lambda)}(x)
 < -\frac{(1 + t)^2 \bigl(P_3(t) y^3 + P_2(t) y^2 + P_1(t) y + P_0(t)\bigr)}{\mathcal{D}(y, t)},
@@ -718,7 +727,7 @@ with denominator
 \[
 \mathcal{D}(y, t) := (y + 2)(y + 1 - t)\bigl(6(y + 2)(y + 1 - t) + (1 + t)^2\bigr)\bigl((1 - t)(3 - t^2) + 2y(1 - t - t^2)\bigr).
 \]
-Every factor of $\mathcal{D}(y, t)$ is strictly positive for $y \ge 0$ and $t \in (0, 1/2)$ (since $1 - t - t^2 > 1/4 > 0$, Lean \texttt{abel\_den\_factor\_pos}), while the four numerator polynomials admit the explicit one-line positive decompositions
+Every factor of $\mathcal{D}(y, t)$ is strictly positive for $y \ge 0$ and $t \in (0, 1/2)$ (since $1 - t - t^2 > 1/4 > 0$, Lean \texttt{abel\_den\_factor\_pos}), while the four numerator polynomials admit the explicit positive decompositions
 \begin{align*}
 P_3(t) &= 6t^2 > 0, \\
 P_2(t) &= 1 - 3t + 25t^2 - 7t^3 = (1 - 2t)^2 + t + 7t^2(3 - t) > 0, \\
@@ -727,7 +736,7 @@ P_0(t) &= 2 - 10t + 18t^2 - 14t^3 + 4t^4 = 2(1 - 2t)(1 - t)^3 > 0
 \end{align*}
 (verified in Certificate~C6 and Lean \texttt{abel\_P3\_pos} through \texttt{abel\_P0\_pos}).
 Hence $G_{c(\lambda)}(n) > G_{c(\lambda)}(n + 1)$, which gives $\sum (b_k^{(n)})^\alpha > \sum (b_k^{(n+1)})^\alpha$ and $H_\alpha(B_n(\lambda)) < H_\alpha(B_{n+1}(\lambda))$ for all $\alpha \in (1, \infty)$ and $n \ge 2$.
-Passing to $n \to \infty$ completes Part~(a).
+Passing to $n \to \infty$ (together with Lemma~\ref{lem:heat-necessity}) completes Part~(a).
 \end{proof}
 
 \subsection{Proof of Part~(b): Critical Curve \texorpdfstring{$\alpha_*(\lambda)$}{alpha*(lambda)} on \texorpdfstring{$(0, 1)$}{(0, 1)}}
@@ -735,7 +744,14 @@ Passing to $n \to \infty$ completes Part~(a).
 \begin{proof}[Proof of Theorem~\ref{thm:bin-renyi}(b)]
 Fix $\lambda \in (0, 1)$ and $\alpha \in (1, \infty)$, and write $g_\lambda(k) := k(k - 1) - 2\lambda k + \lambda^2$.
 For every $n \ge 1$ and $0 \le k \le n$, $b_k^{(n)} = \frac{\lambda^k}{k!}\prod_{j=0}^{k-1}(1 - j/n)(1 - \lambda/n)^{n-k} \le \frac{\lambda^k}{k!} = e^\lambda q_k(\lambda)$.
-Moreover, for $k \le n / 2$ the expansion in Lemma~\ref{lem:heat-necessity} gives $|n(b_k^{(n)} - q_k)| \le C_1(\lambda)(1 + k^2) q_k$, while for $k > n / 2$ we have $n |b_k^{(n)} - q_k| \le 2 e^\lambda k q_k$.
+Let $x_{n,k} := \ln(b_k^{(n)} / q_k) \le \lambda$.
+For $n \ge 2$ and $k \le n / 2$, using $|\ln(1 - u) + u| \le u^2$ for $u \in [0, 1/2]$ (and $\lambda / n \le 1/2$), we obtain uniformly
+\[
+|x_{n,k}| = \left|\sum_{j=0}^{k-1}\!\left(\ln\!\left(1 - \frac{j}{n}\right) + \frac{j}{n}\right) - \frac{k(k-1)}{2n} + (n - k)\!\left(\ln\!\left(1 - \frac{\lambda}{n}\right) + \frac{\lambda}{n}\right) + \frac{\lambda k}{n}\right|
+\le \frac{C_1(\lambda)(1 + k^2)}{n}.
+\]
+Since $|e^x - 1| \le |x| e^{\max(x, 0)} \le |x| e^\lambda$ for $x \le \lambda$, this gives $n |b_k^{(n)} - q_k| \le C_1(\lambda) e^\lambda (1 + k^2) q_k$ for all $k \le n/2$.
+For $k > n/2$, we have $n |b_k^{(n)} - q_k| \le 2k(b_k^{(n)} + q_k) \le 2(e^\lambda + 1) k q_k$.
 By the mean value theorem applied to $t \mapsto t^\alpha$,
 \[
 n\bigl|(b_k^{(n)})^\alpha - q_k^\alpha\bigr| \le \alpha (e^\lambda q_k)^{\alpha - 1} \, n |b_k^{(n)} - q_k| \le C_2(\lambda, \alpha)(1 + k^2) q_k^\alpha,
@@ -745,23 +761,32 @@ By dominated convergence and~\eqref{eq:bin-exp},
 \[
 \lim_{n \to \infty} n\left(\sum_{k=0}^n (b_k^{(n)})^\alpha - F_\alpha(\lambda)\right)
 = \frac{\alpha}{2} \sum_{k=0}^\infty q_k^\alpha \bigl(-g_\lambda(k)\bigr)
-= -\frac{\alpha}{2} F_\alpha(\lambda)\, \Psi(\lambda, \alpha).
+= -\frac{\alpha}{2} F_\alpha(\lambda)\, \Psi(\lambda, \alpha),
 \]
-Dividing by $(1 - \alpha) F_\alpha(\lambda)$ yields~\eqref{eq:bin-asymp}.
+and dividing by $(1 - \alpha) F_\alpha(\lambda)$ yields~\eqref{eq:bin-asymp}.
 
-We now prove existence and uniqueness of $\alpha_*(\lambda) \in (1, \infty)$.
-Define the generalized Dirichlet series $D_\lambda(\alpha) := F_\alpha(\lambda) \Psi(\lambda, \alpha) = \sum_{k=0}^\infty g_\lambda(k) e^{-\beta_k \alpha}$, where $\beta_k := -\ln q_k(\lambda)$.
-Because $\lambda \in (0, 1)$, the ratio $q_{k+1} / q_k = \lambda / (k + 1) < 1$ is strictly less than $1$ for all $k \ge 0$, so the exponents $0 < \beta_0 < \beta_1 < \beta_2 < \cdots$ are strictly increasing.
-Evaluate the signs of the coefficients $g_\lambda(k)$:
-$g_\lambda(0) = \lambda^2 > 0$;
-$g_\lambda(1) = \lambda(\lambda - 2) < 0$;
-$g_\lambda(2) = \lambda^2 - 4\lambda + 2$ (which may be positive, zero, or negative);
-and for every $k \ge 3$, $g_\lambda(k) = k(k - 1 - 2\lambda) + \lambda^2 > k(k - 3) + \lambda^2 > 0$.
-Thus, regardless of the sign of $g_\lambda(2)$, the sequence $(g_\lambda(k))_{k \ge 0}$ has \emph{exact} sign-change count $2$ on $\Z_{\ge 0}$.
-By Descartes' rule of signs for generalized Dirichlet series~\cite[Part~V, Problem~77]{PolyaSzego}, $D_\lambda(\alpha)$ has at most $2$ real zeros counting multiplicity.
+We now prove existence and uniqueness of $\alpha_*(\lambda) \in (1, \infty)$ by a self-contained Rolle argument (an instance of Descartes' rule of signs for generalized Dirichlet series~\cite[Part~V, Problem~77]{PolyaSzego}).
+Define $D_\lambda(\alpha) := F_\alpha(\lambda) \Psi(\lambda, \alpha) = \sum_{k=0}^\infty g_\lambda(k) e^{-\beta_k \alpha}$ for $\alpha > 0$, where $\beta_k := -\ln q_k(\lambda)$.
+Because $\lambda \in (0, 1)$, $q_{k+1} / q_k = \lambda / (k + 1) < 1$ for all $k \ge 0$, so $0 < \beta_0 < \beta_1 < \beta_2 < \cdots$ are strictly increasing.
+Evaluate the coefficient signs: $g_\lambda(0) = \lambda^2 > 0$, $g_\lambda(1) = \lambda(\lambda - 2) < 0$, and for every $k \ge 3$, $g_\lambda(k) = k(k - 1 - 2\lambda) + \lambda^2 > k(k - 3) + \lambda^2 > 0$.
+Set $h_0(\alpha) := e^{\beta_0 \alpha} D_\lambda(\alpha) = g_\lambda(0) + \sum_{k=1}^\infty g_\lambda(k) e^{-(\beta_k - \beta_0)\alpha}$, which has the same zeros and multiplicities on $(0, \infty)$ as $D_\lambda$.
+Differentiating gives
+\[
+-h_0'(\alpha) = \sum_{k=1}^\infty c_k e^{-(\beta_k - \beta_0)\alpha}, \qquad c_k := (\beta_k - \beta_0) g_\lambda(k),
+\]
+where $c_1 < 0$ and $c_k > 0$ for all $k \ge 3$.
+Let $k_* := 1$ if $g_\lambda(2) \ge 0$ and $k_* := 2$ if $g_\lambda(2) < 0$, and set $h_1(\alpha) := -e^{(\beta_{k_*} - \beta_0)\alpha} h_0'(\alpha)$.
+Differentiating $h_1$ yields
+\[
+h_1'(\alpha) = \begin{cases}
+-\sum_{k=2}^\infty (\beta_k - \beta_1) c_k e^{-(\beta_k - \beta_1)\alpha} < 0 & \text{if } g_\lambda(2) \ge 0, \\[4pt]
+(\beta_2 - \beta_1) c_1 e^{(\beta_2 - \beta_1)\alpha} - \sum_{k=3}^\infty (\beta_k - \beta_2) c_k e^{-(\beta_k - \beta_2)\alpha} < 0 & \text{if } g_\lambda(2) < 0.
+\end{cases}
+\]
+In both cases $h_1'(\alpha) < 0$ for all $\alpha > 0$, so $h_1$ (and hence $h_0'$) has at most one zero on $(0, \infty)$.
+By Rolle's theorem, $h_0$ (and hence $D_\lambda$) has at most two zeros on $(0, \infty)$ counting multiplicity.
 
-We verify that $\alpha = 1$ is a simple zero with negative slope: first, $D_\lambda(1) = \E_q[X(X-1) - 2\lambda X + \lambda^2] = \lambda^2 - 2\lambda^2 + \lambda^2 = 0$.
-Second, using the discrete heat identity $q_k g_\lambda(k) = \lambda^2(q_k - 2q_{k-1} + q_{k-2})$ and summing by parts twice yields the exact identity
+We verify that $\alpha = 1$ is a simple zero with negative slope: $D_\lambda(1) = \E_q[X(X-1) - 2\lambda X + \lambda^2] = 0$, and using the discrete heat identity $q_k g_\lambda(k) = \lambda^2(q_k - 2q_{k-1} + q_{k-2})$ with double summation by parts gives
 \begin{align*}
 D_\lambda'(1)
 &= \sum_{k=0}^\infty q_k g_\lambda(k) \ln q_k
@@ -769,39 +794,55 @@ D_\lambda'(1)
 &= \lambda^2 \sum_{k=0}^\infty q_k \ln\frac{q_k q_{k+2}}{q_{k+1}^2}
 = -\lambda^2 \sum_{k=0}^\infty q_k \ln\!\left(\frac{k + 2}{k + 1}\right) < 0.
 \end{align*}
-Hence $\Psi(\lambda, \alpha) < 0$ for $\alpha > 1$ sufficiently close to $1$.
-On the other hand, since $\beta_0 < \beta_1 < \cdots$, $\lim_{\alpha \to \infty} \Psi(\lambda, \alpha) = g_\lambda(0) = \lambda^2 > 0$.
-By the intermediate value theorem, $D_\lambda$ has at least one zero $\alpha_*(\lambda) \in (1, \infty)$; since $D_\lambda$ has at most $2$ real zeros counting multiplicity and $\alpha = 1$ is already one of them, $\alpha_*(\lambda)$ is the \emph{unique} zero on $(1, \infty)$, is simple, and satisfies $\Psi(\lambda, \alpha) < 0$ on $(1, \alpha_*(\lambda))$ and $\Psi(\lambda, \alpha) > 0$ on $(\alpha_*(\lambda), \infty)$.
+Hence $\Psi(\lambda, \alpha) < 0$ for $\alpha > 1$ near $1$, whereas $\lim_{\alpha \to \infty} \Psi(\lambda, \alpha) = g_\lambda(0) = \lambda^2 > 0$.
+By the intermediate value theorem and the multiplicity bound, $D_\lambda$ has a unique zero $\alpha_*(\lambda) \in (1, \infty)$, which is simple, with $\Psi(\lambda, \alpha) < 0$ on $(1, \alpha_*(\lambda))$ and $\Psi(\lambda, \alpha) > 0$ on $(\alpha_*(\lambda), \infty)$.
+Consequently, for $\alpha > \alpha_*(\lambda)$, equation~\eqref{eq:bin-asymp} gives $H_\alpha(B_n(\lambda)) > H_\alpha(\Pois(\lambda))$ for all sufficiently large $n$, so $n \mapsto H_\alpha(B_n(\lambda))$ is not non-decreasing.
 
 \emph{Endpoint asymptotics of $\alpha_*(\lambda)$.}
-Writing $e^{\alpha\lambda} D_\lambda(\alpha) = 0$ explicitly as
+Write $e^{\alpha\lambda} D_\lambda(\alpha) = 0$ explicitly as
 \begin{equation}\label{eq:D-explicit}
-\lambda^2 - \lambda^\alpha(2\lambda - \lambda^2) + \left(\frac{\lambda^2}{2}\right)^\alpha (2 - 4\lambda + \lambda^2) + \sum_{k=3}^\infty \left(\frac{\lambda^k}{k!}\right)^\alpha g_\lambda(k) = 0,
+\lambda^2 - \lambda^\alpha(2\lambda - \lambda^2) + \left(\frac{\lambda^2}{2}\right)^\alpha (2 - 4\lambda + \lambda^2) + \sum_{k=3}^\infty \left(\frac{\lambda^k}{k!}\right)^\alpha g_\lambda(k) = 0.
 \end{equation}
-we analyze both endpoints:
 \begin{itemize}
-\item As $\lambda \to 0^+$, set $u := \lambda^{\alpha - 1} \in (0, 1)$ and divide~\eqref{eq:D-explicit} by $\lambda^2$.
-Since $\sum_{k \ge 3} (\lambda^k / k!)^\alpha g_\lambda(k) = O(\lambda^{3\alpha})$, we obtain
+\item \emph{Limit $\lambda \to 0^+$.}
+We first establish a-priori localization.
+For any fixed $\alpha_0 > 1$, dividing $e^{\alpha_0 \lambda} D_\lambda(\alpha_0)$ by $\lambda^2$ gives $1 - 2\lambda^{\alpha_0 - 1} + O(\lambda + \lambda^{2\alpha_0 - 2}) \to 1 > 0$ as $\lambda \to 0^+$, so $D_\lambda(\alpha_0) > 0$ for all small $\lambda$ and hence $\alpha_*(\lambda) < \alpha_0$; thus $\alpha_*(\lambda) \to 1^+$.
+Setting $u := \lambda^{\alpha_*(\lambda) - 1} \in (0, 1)$ and dividing~\eqref{eq:D-explicit} by $\lambda^2$ gives
 \[
-1 - 2u + 2^{1-\alpha} u^2 + O(\lambda) = 0.
+1 - 2u + 2^{1-\alpha_*} u^2 + O(\lambda) = 0,
 \]
-Since $1 - 2u + u^2 = (1 - u)^2$ and $2^{1-\alpha} = 1 - (\alpha - 1)\ln 2 + O((\alpha - 1)^2)$ as $\alpha \to 1^+$, we have $(1 - u)^2 = (\alpha - 1)(\ln 2) u^2 + O((\alpha - 1)^2 + \lambda)$.
-Because $1 - u = 1 - e^{-(\alpha - 1)\ln(1/\lambda)} = (\alpha - 1)\ln(1/\lambda)\bigl(1 + O((\alpha - 1)\ln(1/\lambda))\bigr)$, matching leading terms gives $(\alpha - 1)^2 (\ln(1/\lambda))^2 = (\alpha - 1)\ln 2 \cdot (1 + O(1/\ln(1/\lambda)))$, which yields~\eqref{eq:astar-zero}.
+because the $k \ge 3$ tail is $O(\lambda^{3\alpha_* - 2}) = O(\lambda)$.
+Since $\alpha_* \to 1^+$ implies $2^{1 - \alpha_*} \to 1$, we get $(1 - u)^2 = (1 - 2^{1-\alpha_*})u^2 + O(\lambda) \to 0$, forcing $u \to 1^-$ and hence $s := (\alpha_*(\lambda) - 1)\ln(1/\lambda) = -\ln u \to 0^+$.
+Expanding $1 - u = s(1 + O(s))$, $u^2 = 1 + O(s)$, and $1 - 2^{1-\alpha_*} = (\alpha_* - 1)\ln 2 + O((\alpha_* - 1)^2) = \frac{s\ln 2}{\ln(1/\lambda)}(1 + O(s))$ in $(1 - u)^2 = (1 - 2^{1-\alpha_*})u^2 + O(\lambda)$ yields $s^2(1 + O(s)) = \frac{s\ln 2}{\ln(1/\lambda)}(1 + O(s)) + O(\lambda)$.
+Hence $s = \frac{\ln 2}{\ln(1/\lambda)} + O\bigl((\ln(1/\lambda))^{-2}\bigr)$, and dividing by $\ln(1/\lambda)$ proves~\eqref{eq:astar-zero}.
 
-\item As $\delta := 1 - \lambda \to 0^+$, $\alpha = \alpha_*(1 - \delta) \to \infty$, so $\sum_{k \ge 3} (\lambda^k / k!)^\alpha g_\lambda(k) = O(6^{-\alpha})$.
-In~\eqref{eq:D-explicit}, the $k = 0$, $k = 1$, and $k = 2$ terms satisfy
+\item \emph{Limit $\lambda = 1 - \delta \to 1^-$.}
+We first establish a-priori localization.
+At $\lambda = 1$, $q_0(1) = q_1(1) = e^{-1}$ and $g_1(0) + g_1(1) = 1 - 1 = 0$, so $D_1(\alpha) = \sum_{k=2}^\infty g_1(k) q_k(1)^\alpha$ with $g_1(2) = -1 < 0$ and $g_1(k) = k(k - 3) + 1 > 0$ for all $k \ge 3$.
+Multiplying by $q_2(1)^{-\alpha} = (2e)^\alpha$ gives $-1 + \sum_{k=3}^\infty g_1(k) (2/k!)^\alpha$, which is strictly decreasing on $(0, \infty)$ and vanishes at $\alpha = 1$; hence $\Psi(1, \alpha) < 0$ for every $\alpha > 1$.
+For any fixed $A > 1$, continuity of $\lambda \mapsto \Psi(\lambda, A)$ at $\lambda = 1$ implies $\Psi(1 - \delta, A) < 0$ for all small $\delta > 0$, forcing $\alpha_*(1 - \delta) > A$; thus $\alpha_*(1 - \delta) \to \infty$.
+Conversely, at $\alpha_1(\delta) := \frac{2\ln(1/\delta)}{\ln 2}$ (for $\delta < 1/4$), we have $\alpha_1 \delta \to 0$ and $2^{-\alpha_1} = \delta^2$, so in~\eqref{eq:D-explicit} the $k = 0, 1$ sum is $(1 - 2\delta + \delta^2) - (1 - \delta)^{\alpha_1}(1 - \delta^2) = (\alpha_1 - 2)\delta + O(\alpha_1^2 \delta^2) > \delta$, which dominates the $k = 2$ term (magnitude $\le \delta^2$) and the $k \ge 3$ tail ($O(6^{-\alpha_1}) = o(\delta^2)$).
+Thus $D_{1-\delta}(\alpha_1) > 0$, forcing $\alpha_*(1 - \delta) < \frac{2\ln(1/\delta)}{\ln 2}$ and hence $\alpha_* \delta = O(\delta\ln(1/\delta)) \to 0$.
+
+Now expand~\eqref{eq:D-explicit} at $\alpha = \alpha_*(1 - \delta)$ using $(1 - \delta)^\alpha = 1 - \alpha\delta + O(\alpha^2\delta^2)$:
+\begin{align*}
+(1 - 2\delta + \delta^2) - (1 - \delta)^\alpha(1 - \delta^2) &= (\alpha - 2)\delta\bigl(1 + O(\alpha\delta)\bigr), \\
+-2^{-\alpha}(1 - \delta)^{2\alpha}(1 - 2\delta - \delta^2) &= -2^{-\alpha}\bigl(1 + O(\alpha\delta)\bigr),
+\end{align*}
+while the $k \ge 3$ tail is $O(6^{-\alpha}) = O(2^{-\alpha} \cdot 3^{-\alpha})$.
+Hence $(\alpha - 2)\delta\bigl(1 + O(\alpha\delta)\bigr) = 2^{-\alpha}\bigl(1 + O(\alpha\delta) + O(3^{-\alpha})\bigr)$, which gives $2^\alpha \sim \frac{1}{\alpha\delta}$ and therefore $3^{-\alpha} = O((\alpha\delta)^{\log_2 3}) = o(\alpha\delta)$.
+Since $\alpha\delta = O(\delta\ln(1/\delta))$, this yields
 \[
-(1 - 2\delta + \delta^2) - (1 - \delta)^\alpha(1 - \delta^2) - 2^{-\alpha}(1 - \delta)^{2\alpha}(1 - 2\delta - \delta^2) + O(6^{-\alpha}) = 0.
+(\alpha_*(1 - \delta) - 2)\, 2^{\alpha_*(1 - \delta)}\, \delta = 1 + O\bigl(\delta\ln(1/\delta)\bigr),
 \]
-Expanding $(1 - \delta)^\alpha = 1 - \alpha\delta + O(\alpha^2 \delta^2)$ combines the $k = 0$ and $k = 1$ terms into $(\alpha - 2)\delta + O(\alpha^2\delta^2)$, while the $k = 2$ term is $-2^{-\alpha}(1 + O(\alpha\delta))$.
-Balancing gives $(\alpha - 2) 2^\alpha \delta = 1 + O(\alpha^2\delta) = 1 + O(\delta \ln^2(1/\delta))$, proving~\eqref{eq:astar-one}.
-Rewriting $(\alpha - 2)\ln 2 \cdot e^{(\alpha - 2)\ln 2} = \frac{\ln 2}{4\delta}\bigl(1 + O(\delta \ln^2(1/\delta))\bigr)$ and applying the principal Lambert $W$ branch (whose derivative satisfies $W'(z) = O(1/z)$) yields $\alpha_*(1 - \delta) = 2 + W(\frac{\ln 2}{4\delta}) / \ln 2 + O(\delta\ln(1/\delta))$, and the standard expansion $W(z) = \ln z - \ln\ln z + O(\frac{\ln\ln z}{\ln z})$ cancels $2 - \frac{\ln 4}{\ln 2} = 0$ to yield the explicit logarithmic formula.
+proving~\eqref{eq:astar-one}.
+Rewriting as $(\alpha - 2)\ln 2 \cdot e^{(\alpha - 2)\ln 2} = \frac{\ln 2}{4\delta}\bigl(1 + O(\delta\ln(1/\delta))\bigr)$ and applying $W$ (using $z W'(z) = \frac{W(z)}{1 + W(z)} \to 1$, so $W(z(1 + \eta)) = W(z) + O(\eta)$) gives $\alpha_*(1 - \delta) = 2 + W(\frac{\ln 2}{4\delta}) / \ln 2 + O(\delta\ln(1/\delta))$, and the expansion $W(z) = \ln z - \ln\ln z + O(\frac{\ln\ln z}{\ln z})$ cancels $2 - \frac{\ln 4}{\ln 2} = 0$ to yield the explicit logarithmic formula.
 \end{itemize}
 
 \emph{Min-entropy ($\alpha = \infty$) on $(0, 1)$.}
-For any $\lambda \in (0, 1)$, the unique mode of $\Pois(\lambda)$ and $B_n(\lambda)$ (for large $n$) is $k = 0$, and $b_0^{(n)} = (1 - \lambda/n)^n < e^{-\lambda} = q_0$ strictly for every $n \ge 1$ (since $\ln(1 - x) < -x$ for $x \in (0, 1)$), so $H_\infty(B_n(\lambda)) > H_\infty(\Pois(\lambda))$ for all large $n$.
-For $n = 1$, $B_1(\lambda) = \Bern(\lambda)$ has $\max(1 - \lambda, \lambda) < e^{-\lambda}$ if and only if $1 - \lambda < e^{-\lambda}$ (which holds for all $\lambda \in (0, 1)$) and $\lambda < e^{-\lambda} \iff \lambda e^\lambda < 1 \iff \lambda < \Omega = W(1)$.
-This completes the proof of Theorem~\ref{thm:bin-renyi}.
+For any $\lambda \in (0, 1)$, $0$ is the unique mode of $\Pois(\lambda)$ and of $B_n(\lambda)$ for all $n > \frac{\lambda}{1 - \lambda}$, and $b_0^{(n)} = (1 - \lambda/n)^n < e^{-\lambda} = q_0$ strictly for every $n \ge 1$, so $H_\infty(B_n(\lambda)) > H_\infty(\Pois(\lambda))$ for all large $n$.
+(Note that for $\lambda \in (0, 1/2)$, $0$ is the unique mode of $B_n(\lambda)$ for all $n \ge 1$, so $H_\infty(B_n(\lambda)) = -n\ln(1 - \lambda/n)$ is strictly decreasing for all $n \ge 1$, illustrating why ``not non-decreasing'' rather than ``non-monotone'' is the sharp statement above $\alpha_*(\lambda)$.)
+For $n = 1$, $B_1(\lambda) = \Bern(\lambda)$ satisfies $\max(1 - \lambda, \lambda) < e^{-\lambda}$ if and only if $1 - \lambda < e^{-\lambda}$ (true for all $\lambda \in (0, 1)$) and $\lambda < e^{-\lambda} \iff \lambda e^\lambda < 1 \iff \lambda < \Omega = W(1)$.
 \end{proof}
 
 \begin{table}[t]
@@ -824,41 +865,120 @@ $0.50$ & $1.4391060605478066$ & $0.99$ & $4.9448257155562628$ \\
 
 \section{Certified Verification Architecture}
 
-All symbolic polynomial inequalities, rational interval margins, high-precision evaluations, and discrete algebraic cores in this paper are independently verified in the public MIT-licensed repository
+The symbolic polynomial certificates, rational interval bounds, high-precision numerical checks, and discrete algebraic Lean formalizations are archived in the public MIT-licensed repository
 \begin{center}
 \url{https://github.com/lluiseriksson/poisson-renyi-ulc-majorization}
 \end{center}
-across four automated continuous-integration layers:
+and run automatically under continuous integration across four layers:
 \begin{enumerate}
 \item \textbf{Zero-float exact rational and symbolic verifier (\texttt{verify/verify\_zero\_float.py}):} self-auditing AST count \texttt{(0, 0, 0)} (zero floating-point literals, zero \texttt{float()} calls, zero floating-point library imports).
 All transcendental evaluations ($\exp(r)$, $\ln(r)$, $F_2(\lambda)$) use exact rational Taylor and $\operatorname{artanh}$ intervals with explicit domain guards ($|y| < 1$) and rigorous geometric tail bounds.
-Table~\ref{tab:certs} lists every certified inequality, polynomial degree, term count, and verified margin.
+This layer certifies all seven rational and polynomial certificates C1 to C7 (Table~\ref{tab:certs} and Appendix~\ref{app:certs}).
 \item \textbf{High-precision verifier (\texttt{verify/hp\_check.py}):} 60-digit \texttt{mpmath} verification of Table~\ref{tab:alpha-star}, both endpoint asymptotics~\eqref{eq:astar-zero} and~\eqref{eq:astar-one}, Bregman stability~\eqref{eq:bregman-stab}, skewness gap~\eqref{eq:skew-gap}, explicit $\TrPois_M(\lambda)$ counterexamples, Schur majorization, strict separation on $(1, \sqrt{2})$, and 50-digit $\Omega = W(1)$.
 \item \textbf{Adversarial test suite (\texttt{tests/test\_poisson\_renyi.py}):} \texttt{pytest -W error} suite of 15 tests including adversarial negative controls (injected floats caught by AST audit, out-of-domain interval guards, perturbed negative polynomial coefficients rejected, non-ULC uniform distribution rejected, Schur failure confirmed outside $\{1\} \cup [\sqrt{2}, \infty)$, and $B_{20}(1/2)$ beating $\Pois(1/2)$ above $\alpha_*(1/2)$).
 \item \textbf{Pure-Init Lean 4.36.0 (\texttt{lean/PoissonRenyi/}):} compiled with \texttt{warningAsError = true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero Mathlib imports.
-All 18 formalized theorems (audited in \texttt{lean/AuditAxioms.lean}) depend solely on axioms within $\{\texttt{propext}, \texttt{Quot.sound}\}$, with zero \texttt{Classical.choice}.
+All 18 formalized theorems (audited in \texttt{lean/AuditAxioms.lean}) depend solely on axioms within $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{Classical.choice}).
 \end{enumerate}
+
+\textbf{Exact scope of the Lean formalization.}
+Because the Lean package is intentionally Init-only (no real analysis or Mathlib), it formalizes exclusively the discrete and integer-algebraic cores listed in Column~4 of Table~\ref{tab:certs}: the finite-support discrete Karlin-Yu convex-order theorem (\texttt{discrete\_karlin\_yu\_nonpos}), the discrete heat telescoping and generator identities, the Pad\'e derivative numerator identities (L1 to L3), the univariate lower-mode polynomial (C2), the neighbor-ratio inequalities for Cases~3a, 3b, and~4, the Abel separation polynomials $P_3$ to $P_0$ and denominator factor (C6), and the exact rational $\ULC(3/2)$ and $\ULC(6/13)$ counterexamples.
+Analytic steps (the implicit function theorem, dominated convergence, Rolle's theorem, and Anderson-Samuels) rest on the paper proofs, while the multivariate polynomial expansions in Certificates~C3, C4~(Case~3b), and~C5 are verified by the exact zero-float SymPy verifier and documented explicitly in Appendix~\ref{app:certs}.
 
 \begin{table}[t]
 \centering
-\caption{Explicit audit map of Certificates C1 to C7 in \texttt{verify/verify\_zero\_float.py} and corresponding Lean 4.36.0 theorems in \texttt{lean/PoissonRenyi/}.}
+\caption{Audit map of Certificates C1 to C7 in \texttt{verify/verify\_zero\_float.py} and the discrete/algebraic theorems formalized in pure-Init Lean 4.36.0 (\texttt{lean/PoissonRenyi/}).}
 \label{tab:certs}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
 \toprule
-Cert. & Mathematical Claim & Exact Zero-Float Margin / Poly.\ Audit & Lean 4.36.0 Theorem \\
+Cert. & Mathematical Claim & Zero-Float SymPy / Interval Audit & Pure-Init Lean 4.36.0 Scope \\
 \midrule
 C1 & Pad\'e log derivative identities (L1, L2, L3) & Exact rational identities ($u^4$, $u^4$, $4v^4$) & \texttt{pade\_L1\_num\_identity} to \texttt{L3} \\
 C2 & Lower-mode dominance ($k = 2 + m$) & Deg 6 num (7 pos.\ terms, $\min=2$); deg 9 den & \texttt{lower\_mode\_poly\_pos} \\
-C3 & Upper-mode dominance ($a=1+A$, $k=1+K$) & Deg 9 num (48 pos.\ terms, $\min=72$); deg 10 den & Exact SymPy $\Q[A,K]$ certificate \\
-C4 & Case 3a ($n=2,3,\ge 4$) and Case 3b ($d_{a+1}>0$) & $369^2 > 2\cdot 256^2$; deg 13 num (90 pos., $\min=4608$) & \texttt{case3a\_four\_bound}, \texttt{case3b\_neighbor\_ratio} \\
-C5 & Case 4 $I_2$ ($-\partial_t > 0$ and Pad\'e LB) & $-\partial_t$: 90 pos.\ ($\min=64$); Pad\'e: 133 pos.\ ($\min=6480$) & \texttt{case4\_neighbor\_ratio}, \texttt{case4\_b1\_ratio} \\
+C3 & Upper-mode dominance ($a=1+A$, $k=1+K$) & Deg 9 num (48 pos.\ terms, $\min=72$); Appendix~\ref{app:certs} & Not in Lean (exact SymPy $\Q[A,K]$) \\
+C4 & Case 3a ($n=2,3,\ge 4$) and Case 3b ($d_{a+1}>0$) & $369^2 > 2\cdot 256^2$; deg 13 num (90 pos., $\min=4608$) & \texttt{case3a\_four\_bound}, \texttt{case3b\_neighbor\_ratio} (poly.\ in SymPy) \\
+C5 & Case 4 $I_2$ ($-\partial_t > 0$ and Pad\'e LB) & $-\partial_t$: 90 pos.\ ($\min=64$); Pad\'e: 133 pos.\ ($\min=6480$) & \texttt{case4\_neighbor\_ratio}, \texttt{case4\_b1\_ratio} (polys.\ in SymPy) \\
 C6 & Strict separation on $(1, \sqrt{2})$ & $f''(\sqrt{2}) > \frac{107}{1000}$; $P_3..P_0 > 0$ (25 pos., $\min=36$) & \texttt{abel\_P3\_pos} to \texttt{P0\_pos}, \texttt{abel\_den\_factor\_pos} \\
 C7 & Heat id., ULC witnesses, $\Omega$, Schur & $\ULC(6/13) > \frac{48}{10^4}$; $\ULC(1) > \frac{5}{10^4}$; $\ULC(3/2) > \frac{13}{10^4}$ & \texttt{discrete\_karlin\_yu\_nonpos}, \texttt{discrete\_heat\_*}, \texttt{ulc\_*} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\appendix
+\section{Explicit Algebraic Formulas for Certificates C3, C4, and C5}\label{app:certs}
+
+To make Certificates~C3, C4~(Case~3b), and~C5 independently reproducible from the manuscript in any computer algebra system, we record the exact rational lower bounds, factored positive denominators, and complete positive polynomial expansion of~C3.
+Throughout, let $L_1(u) := \frac{u(6 + 3u)}{6 + 6u + u^2}$ and $U_3(u) := 2v + \frac{2v^3}{3(1 - v^2)}$ with $v = \frac{u}{2 + u}$, so $L_1(u) < \ln(1 + u) < U_3(u)$ for all $u > 0$ by Lemma~\ref{lem:pade-log}.
+
+\paragraph{Certificate C3 (Upper-Mode Dominance, Lemma~\ref{lem:mode-dom} Subcase~B).}
+Set $a = 1 + A$, $k = 1 + K$ ($A, K \ge 0$), and $s = \frac{a}{a + k + 2}$.
+Then
+\[
+\Phi_{\mathrm{hi}}(a, k, s)
+> (a + k) L_1\!\left(\frac{1}{a + k}\right) - k\, U_3\!\left(\frac{1}{k + s}\right) - \frac{s}{k + 1}
+= \frac{N_3(A, K)}{D_3(A, K)},
+\]
+where the denominator factors into strictly positive polynomials on $A, K \ge 0$:
+\begin{align*}
+D_3(A, K) &= 12(K + 2)(K + 3)(A + K + 3)(A + K + 4)(AK + 2A + K^2 + 5K + 5) \\
+&\quad \times (2AK + 5A + 2K^2 + 11K + 14)(6A^2 + 12AK + 30A + 6K^2 + 30K + 37),
+\end{align*}
+and the numerator $N_3(A, K) = \sum_{j=0}^6 c_j(K) A^j$ has all $48$ nonzero integer coefficients strictly positive ($\min = 72$):
+\begin{align*}
+c_6(K) &= 72K^3 + 420K^2 + 756K + 408, \\
+c_5(K) &= 360K^4 + 3420K^3 + 11736K^2 + 17244K + 9216, \\
+c_4(K) &= 720K^5 + 9552K^4 + 49356K^3 + 124234K^2 + 152634K + 73604, \\
+c_3(K) &= 720K^6 + 12408K^5 + 86880K^4 + 316720K^3 + 634744K^2 + 664148K + 284204, \\
+c_2(K) &= 360K^7 + 7812K^6 + 70524K^5 + 344268K^4 + 983388K^3 \\
+&\quad + 1646292K^2 + 1497732K + 572088, \\
+c_1(K) &= 72K^8 + 2028K^7 + 23688K^6 + 151540K^5 + 584736K^4 + 1399856K^3 \\
+&\quad + 2036776K^2 + 1650348K + 571076, \\
+c_0(K) &= 72K^8 + 1668K^7 + 16594K^6 + 92674K^5 + 317972K^4 + 686592K^3 \\
+&\quad + 911284K^2 + 679700K + 218072.
+\end{align*}
+
+\paragraph{Certificate C4 (Theorem~\ref{thm:schur}, Configuration~3, Subcase~3b).}
+Set $k = 1 + K$, $a = k + 2 + A$ ($K, A \ge 0$), and $s = \frac{a - k - 1}{2(a + k + 2)}$.
+Then
+\[
+\ln\frac{b_{a+1}^{(n)}}{b_{a+1}^{(n+1)}}
+> (a + k) L_1\!\left(\frac{1}{a + k}\right) - (k - 1) U_3\!\left(\frac{1}{k + s}\right) - U_3\!\left(\frac{1 + s}{k}\right)
+= \frac{N_4(K, A)}{D_4(K, A)},
+\]
+where the denominator factors into strictly positive polynomials on $K, A \ge 0$:
+\begin{align*}
+D_4(K, A) &= 24(K + 1)(2K + 5)^2(A + 2K + 5)^2(A + 2K + 6) \\
+&\quad \times (2AK + 3A + 4K^2 + 16K + 13)(2AK + 4A + 4K^2 + 18K + 19) \\
+&\quad \times (4AK + 7A + 8K^2 + 36K + 37)(6A^2 + 24AK + 54A + 24K^2 + 108K + 121),
+\end{align*}
+and expanding $N_4(K, A)$ in $\Z[K, A]$ produces a degree-$13$ polynomial with $90$ strictly positive terms (minimum coefficient $4608$, constant term $N_4(0, 0) > 0$) and zero negative coefficients.
+
+\paragraph{Certificate C5 (Theorem~\ref{thm:schur}, Configuration~4, $b \ge 2$).}
+Set $b = 2 + B$ and $k = 1 + B + D$ ($B, D \ge 0$).
+First, for $t \in (0, 1/2)$ parametrized by $t = \frac{T}{2(1 + T)}$ ($T > 0$), expanding $-\frac{\partial}{\partial t}\bigl(\Phi_{\mathrm{lo}}(b, k, t) + \ln(c_n(t) / c_{n+1}(t))\bigr)$ over a common denominator in $\Z[B, D, T]$ yields a degree-$10$ numerator with $90$ strictly positive integer terms ($\min = 64$) and a strictly positive denominator.
+Second, at $t = t_{\mathrm{ub}} = \frac{k + 1 - b}{2(b + k + 2)}$, defining
+$Q_w(B, D) := 8B^3 + 12B^2D + 48B^2 + 4BD^2 + 50BD + 94B + 9D^2 + 52D + 60 > 0$, we have
+\[
+w := \frac{c_{n+1}(t_{\mathrm{ub}})}{c_n(t_{\mathrm{ub}})} - 1
+= \frac{(B + 2)(4B + 3D + 10)}{(B + D + 3)\, Q_w(B, D)} > 0,
+\]
+and the rational lower bound
+\[
+\ln\frac{b_{b-1}^{(n)} + b_b^{(n)}}{b_{b-1}^{(n+1)} + b_b^{(n+1)}}
+> (b + k) L_1\!\left(\frac{1}{b + k}\right) + L_1\!\left(\frac{t_{\mathrm{ub}}}{k + 1 - t_{\mathrm{ub}}}\right) - k\, U_3\!\left(\frac{1}{k - t_{\mathrm{ub}}}\right) - w
+= \frac{N_5(B, D)}{D_5(B, D)}
+\]
+has manifestly positive factored denominator
+\begin{align*}
+D_5(B, D) &= 3(B + D + 3)(2B + D + 4)(2B + 2D + 5) \\
+&\quad \times (4B^2 + 6BD + 14B + 2D^2 + 11D + 10)(4B^2 + 6BD + 16B + 2D^2 + 12D + 15) \\
+&\quad \times (24B^2 + 24BD + 84B + 6D^2 + 42D + 73) \\
+&\quad \times Q_w(B, D) \bigl(96B^4 + 288B^3D + 864B^3 + 312B^2D^2 + 1944B^2D + 2904B^2 \\
+&\qquad + 144BD^3 + 1404BD^2 + 4356BD + 4320B \\
+&\qquad + 24D^4 + 324D^3 + 1573D^2 + 3240D + 2400\bigr),
+\end{align*}
+and degree-$15$ numerator $N_5(B, D) \in \Z[B, D]$ with $133$ strictly positive integer terms ($\min = 6480$) and zero negative coefficients.
 
 \begin{thebibliography}{99}
 

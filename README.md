@@ -1,8 +1,8 @@
-# Complete Phase Diagrams for Poisson Rényi-Entropy Maximality and Schur Majorization over Ultra-Log-Concave and Binomial Laws
+# Phase Diagrams for Poisson Rényi-Entropy Maximality and Schur Majorization over Ultra-Log-Concave and Binomial Laws
 
 [![CI Verification](https://github.com/lluiseriksson/poisson-renyi-ulc-majorization/actions/workflows/ci.yml/badge.svg)](https://github.com/lluiseriksson/poisson-renyi-ulc-majorization/actions/workflows/ci.yml)
 
-This repository contains the manuscript (`paper/main.tex`, `paper/main.pdf`) and full multi-layer machine-checked verification suite for our exact global resolution of the Rényi-entropy and Schur-majorization phase diagrams of the classical Harremoës (2001), Johnson (2007), and Yu (2008) Poisson maximum-entropy problem across all $(\lambda, \alpha) \in (0, \infty) \times (0, \infty]$.
+This repository contains the manuscript (`paper/main.tex`, `paper/main.pdf`) and full multi-layer machine-checked verification suite for our resolution of the Rényi-entropy and Schur-majorization phase diagrams of the classical Harremoës (2001), Johnson (2007), and Yu (2008, 2009) Poisson maximum-entropy problem across $(\lambda, \alpha) \in (0, \infty) \times (0, \infty]$.
 
 ## Main Results
 
@@ -16,7 +16,7 @@ This repository contains the manuscript (`paper/main.tex`, `paper/main.pdf`) and
 
 3. **Theorem 3 (Binomial Rényi-Entropy Phase Diagram and Strict Separation on $(1, \sqrt{2})$):**
    - For all $\lambda \ge 1$ and all $\alpha \in (0, \infty]$, $n \mapsto H_\alpha(B_n(\lambda))$ is monotonically non-decreasing to $H_\alpha(\mathrm{Pois}(\lambda))$, proving **strict separation** between Schur majorization and Rényi-entropy monotonicity across the entire strip $\lambda \in (1, \sqrt{2})$.
-   - For every $\lambda \in (0, 1)$, there exists a unique critical exponent $\alpha_*(\lambda) \in (1, \infty)$ with exact endpoint asymptotics $\alpha_*(\lambda) - 1 \sim \ln 2 / (\ln(1/\lambda))^2$ ($\lambda \to 0^+$) and $(\alpha_*(1-\delta) - 2) 2^{\alpha_*(1-\delta)} \delta = 1 + O(\delta \ln^2(1/\delta))$ ($\delta \to 0^+$), above which $H_\alpha(B_n(\lambda)) > H_\alpha(\mathrm{Pois}(\lambda))$ for all sufficiently large $n$. At $\alpha = \infty$, $H_\infty(\mathrm{Bern}(\lambda)) > H_\infty(\mathrm{Pois}(\lambda))$ holds if and only if $\lambda \in (0, \Omega)$, where $\Omega = W(1) \approx 0.56714329$ is the Lambert-Omega constant.
+   - For every $\lambda \in (0, 1)$, there exists a unique critical exponent $\alpha_*(\lambda) \in (1, \infty)$ with exact endpoint asymptotics $\alpha_*(\lambda) - 1 \sim \ln 2 / (\ln(1/\lambda))^2$ ($\lambda \to 0^+$) and $(\alpha_*(1-\delta) - 2) 2^{\alpha_*(1-\delta)} \delta = 1 + O(\delta \ln(1/\delta))$ ($\delta \to 0^+$), above which $H_\alpha(B_n(\lambda)) > H_\alpha(\mathrm{Pois}(\lambda))$ for all sufficiently large $n$. At $\alpha = \infty$, $H_\infty(\mathrm{Bern}(\lambda)) > H_\infty(\mathrm{Pois}(\lambda))$ holds if and only if $\lambda \in (0, \Omega)$, where $\Omega = W(1) \approx 0.56714329$ is the Lambert-Omega constant.
 
 ## Verification Layers
 
