@@ -1,0 +1,9 @@
+name = "PoissonRenyi"
+version = "1.0.0"
+defaultTargets = ["PoissonRenyi"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "PoissonRenyi"

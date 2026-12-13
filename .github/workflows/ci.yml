@@ -1,0 +1,80 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip sympy mpmath pytest
+      - name: Layer (a) Zero-float exact verifier (AST 0,0,0)
+        run: python verify/verify_zero_float.py
+      - name: Layer (b) High-precision 60-digit mpmath verifier
+        run: python verify/hp_check.py
+      - name: Layer (c) Pytest suite with adversarial negative controls
+        run: pytest -W error -v
+      - name: Prose style check (zero em/en/double dashes in paper prose)
+        run: |
+          python - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("paper/main.tex").read_text(encoding="utf-8")
+          assert "\u2014" not in text, "Em-dash found in paper/main.tex"
+          assert "\u2013" not in text, "En-dash found in paper/main.tex"
+          # Strip TikZ blocks where `--` is path syntax, then assert zero `--` in prose
+          no_tikz = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", "", text, flags=re.S)
+          no_comments = "\n".join(line.split("%", 1)[0] for line in no_tikz.splitlines())
+          assert "--" not in no_comments, "Double-dash found in paper/main.tex prose"
+          print("PROSE_DASH_CHECK: PASS")
+          PY
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Layer (d) Pure-Init Lean 4.36.0 build (-DwarningAsError=true)
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > ../audit_axioms.txt
+          cat ../audit_axioms.txt
+      - name: Audit zero forbidden Lean tokens and axiom whitelist
+        run: |
+          python - <<'PY'
+          import pathlib, re
+          lean_files = sorted(pathlib.Path("lean").rglob("*.lean"))
+          assert len(lean_files) >= 4
+          forbidden = re.compile(r"\b(sorry|admit|native_decide|unsafe)\b|^\s*axiom\b", re.M)
+          for lf in lean_files:
+              body = lf.read_text(encoding="utf-8")
+              # Strip line and block comments before checking
+              body = re.sub(r"/-.*?-/", "", body, flags=re.S)
+              body = "\n".join(line.split("--", 1)[0] for line in body.splitlines())
+              m = forbidden.search(body)
+              assert m is None, f"Forbidden Lean token {m.group(0)!r} in {lf}"
+          audit = pathlib.Path("audit_axioms.txt").read_text(encoding="utf-8")
+          allowed = {"propext", "Quot.sound"}
+          lines = [ln.strip() for ln in audit.splitlines() if ln.strip()]
+          assert len(lines) == 18, f"Expected 18 audited theorems, got {len(lines)}"
+          for ln in lines:
+              if "does not depend on any axioms" in ln:
+                  continue
+              m = re.search(r"depends on axioms: \[(.*?)\]", ln)
+              assert m is not None, f"Unexpected audit line: {ln}"
+              axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              extra = axioms - allowed
+              assert not extra, f"Disallowed axioms {extra} in: {ln}"
+          print("LEAN_AXIOM_AUDIT: PASS (18/18 theorems <= {propext, Quot.sound})")
+          PY
